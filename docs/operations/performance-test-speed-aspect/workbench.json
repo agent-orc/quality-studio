@@ -36,5 +36,15 @@
       "promptMarkdown": "Connect QS-123 suggestion output to Agent Studio\u0027s existing task intake as idempotent draft cards. Send repository, measured commit, snapshot IDs, finding fingerprint, title, proposed acceptance criteria, source locations and evidence links. Repeated runs update evidence on one fingerprint; no card is auto-promoted or code auto-applied. Add an opt-in LLM proposal step restricted to measured hotspots and located code, keeping its output advisory and rejecting invented timings. Verify one real pilot suggestion from Agent Studio reaches one reviewable draft with traceable metrics, and a second ingestion updates that draft instead of creating another."
     }
   ],
-  "key": "QS-W32"
+  "key": "QS-W32",
+  "tags": [
+    "dossiers-and-documentation",
+    "decision",
+    "performance",
+    "testing",
+    "evidence",
+    "observability",
+    "quality"
+  ],
+  "taggingStatus": "tagged"
 }
