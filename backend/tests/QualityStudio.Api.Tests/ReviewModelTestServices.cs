@@ -13,7 +13,7 @@ internal static class ReviewModelTestServices
         var models = ReviewModelCatalog.Default.Snapshot.Models.Where(model => model.CliType == "codex")
             .Select(model => new { slug = model.ModelId, visibility = "list" });
         var evidence = ReviewCliAvailability.FromOutput(
-            JsonSerializer.Serialize(new { models }), "codex-cli 0.166.0", "2.1.305 (Claude Code)");
+            JsonSerializer.Serialize(new { models }), "codex-cli 0.166.0", "2.1.354 (Claude Code)");
         services.RemoveAll<ReviewModelCatalog>();
         services.AddSingleton(new ReviewModelCatalog(evidence));
     }

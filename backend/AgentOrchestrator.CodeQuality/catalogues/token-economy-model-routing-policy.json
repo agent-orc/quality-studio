@@ -1,14 +1,14 @@
 {
   "$schema": "model-routing-policy.schema.json",
   "schemaVersion": 1,
-  "policyVersion": "2026-11-01",
-  "evidenceAsOfDate": "2026-11-01",
+  "policyVersion": "2026-12-21",
+  "evidenceAsOfDate": "2026-12-21",
   "authority": {
     "repositoryPath": "docs/system/domains/model-routing-policy.md",
     "upstreamRepository": "agent-orc/agent-studio",
     "upstreamPath": "docs/system/domains/model-routing-policy.md",
-    "contentSha256": "c1721ebf68f73c0b3ba27a566348999ff14af7177235600c5039799960dfcd0e",
-    "synchronization": "TE-74 provider refresh, 2026-11-01. 6.1 Terra is selectable as a provisional explicit pin. Specialized access-gated models are restricted. Routes, task-class priors, hard floors and fallbacks remain unchanged; this repository does not claim an upstream Agent Studio policy update."
+    "contentSha256": "e08ca14f7f22500302d40ad4da5d43172556aa4585bb64d047ebf1553a3ac396",
+    "synchronization": "TE-124 applies the 21 December owner decision: Claude Opus 5.6 and Sonnet 5.6 replace Opus 5.5 and Sonnet 5.5 as Claude Code defaults and effort-dial rungs at unchanged effort levels, with provisional evidence until local measurements exist. TE-102 applies the 13 December owner decision to use GPT-6.2 for fleet routing. Codex uses Sol by default and offers Astra for explicit escalation. GPT-6.3 Astra remains a test-only candidate."
   },
   "providers": [
     {
@@ -118,7 +118,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs.",
+      "note": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google has deprecated the API ID and will remove it from AI Studio on 2026-12-15. Google routes API requests to Carbon from that date. Source: https://aistudio.google.com/docs/deprecations#gemini-4-models",
       "testOnly": true
     },
     {
@@ -145,7 +145,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs.",
+      "note": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google routes the Gemini 2.5 Pro API ID here from 2026-12-01. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
       "testOnly": true
     },
     {
@@ -165,14 +165,12 @@
         "xhigh",
         "max"
       ],
-      "routingStatus": "selectable",
+      "routingStatus": "unsupported",
       "evidenceStatus": "provisional",
       "provisional": true,
       "capabilityTier": "light",
-      "workflowRoles": [
-        "coreTask"
-      ],
-      "note": "No Luna cohort existed in the 2026-07-23 benchmark; this is an unvalidated cost-saving hypothesis. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal and ultra removed because the CLI does not advertise them for this model (a CLI that accepts an ultra flag without advertising it is not treated as support)."
+      "workflowRoles": [],
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5.6-terra",
@@ -192,14 +190,12 @@
         "max",
         "ultra"
       ],
-      "routingStatus": "selectable",
+      "routingStatus": "unsupported",
       "evidenceStatus": "provisional",
       "provisional": true,
       "capabilityTier": "balanced",
-      "workflowRoles": [
-        "coreTask"
-      ],
-      "note": "Eight historical Terra/medium records had no known grades and no trustworthy terminal cohort. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added and minimal removed."
+      "workflowRoles": [],
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5.6-sol",
@@ -220,15 +216,12 @@
         "max",
         "ultra"
       ],
-      "routingStatus": "selectable",
+      "routingStatus": "unsupported",
       "evidenceStatus": "observational",
       "provisional": false,
       "capabilityTier": "frontier",
-      "workflowRoles": [
-        "coreTask",
-        "boundedPipelineDecision"
-      ],
-      "note": "Sol/medium has the strongest favorable historical signal; Sol/xhigh remains a correctness floor, not a blanket default. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal removed after the API rejected it in a runner probe."
+      "workflowRoles": [],
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-6-astra",
@@ -255,7 +248,8 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Selectable for explicit evaluation and operator pins, provisional. Operator observed two access_programs.cyber HTTP 400s in about eight runs on 2026-09-18. No comparable local completion cohort; not a default tier or equivalent provider fallback."
+      "note": "Selectable for explicit evaluation and operator pins, provisional. Operator observed two access_programs.cyber HTTP 400s in about eight runs on 2026-09-18. No comparable local completion cohort; not a default tier or equivalent provider fallback. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "testOnly": true
     },
     {
       "canonicalId": "gpt-6-sol",
@@ -280,7 +274,8 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max/ultra with default medium; runner probes on 2026-09-29 completed at max and ultra, and the API rejects minimal for this generation. This supersedes the 2026-09-25 minimal-through-xhigh observation. Sol runs on the workstation and agent-runner-01 since September 24; policy explicitly selects medium or xhigh. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence: max and ultra have no local cohort."
+      "note": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max/ultra with default medium; runner probes on 2026-09-29 completed at max and ultra, and the API rejects minimal for this generation. This supersedes the 2026-09-25 minimal-through-xhigh observation. Sol runs on the workstation and agent-runner-01 since September 24; policy explicitly selects medium or xhigh. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence: max and ultra have no local cohort. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "testOnly": true
     },
     {
       "canonicalId": "gpt-6.1-sol",
@@ -304,8 +299,9 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Selectable provisional explicit pin. OpenAI API model page lists low/medium/high/xhigh/max. Operator 2026-11-01 Codex 0.166.0 Pro probe executed; 0.155.0 refused. The 0.166.0 gate is a proven working floor, not the earliest possible release. No default tier or fallback; coding quality remains unmeasured.",
-      "minimumCliVersion": "0.166.0"
+      "note": "Selectable provisional explicit pin. OpenAI API model page lists low/medium/high/xhigh/max. Operator 2026-11-01 Codex 0.166.0 Pro probe executed; 0.155.0 refused. The 0.166.0 gate is a proven working floor, not the earliest possible release. No default tier or fallback; coding quality remains unmeasured. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "minimumCliVersion": "0.166.0",
+      "testOnly": true
     },
     {
       "canonicalId": "gpt-6-luna",
@@ -329,7 +325,8 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max with default medium, and OpenAI states Luna supports efforts up to max but not ultra; a runner probe on 2026-09-29 completed at max and the API rejected minimal. Luna execution succeeded on agent-runner-01 on September 25. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence."
+      "note": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max with default medium, and OpenAI states Luna supports efforts up to max but not ultra; a runner probe on 2026-09-29 completed at max and the API rejected minimal. Luna execution succeeded on agent-runner-01 on September 25. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "testOnly": true
     },
     {
       "canonicalId": "claude-fable-5-1",
@@ -356,6 +353,31 @@
       "note": "Provider-supported model and five-level effort ladder: https://platform.claude.com/docs/en/models/fable-5-1/overview and https://platform.claude.com/docs/en/build-with-claude/effort (retrieved 2026-09-12). Selectable for explicit evaluation, compatibility comparison, and operator-pinned core tasks. Local completion and review fit remain unvalidated; support does not add a default tier or declare provider-fallback equivalence."
     },
     {
+      "canonicalId": "claude-opus-5-6",
+      "aliases": [],
+      "minimumCliVersion": "2.1.354",
+      "providerId": "anthropic",
+      "cliId": "claude-code",
+      "priceCatalogId": "claude-opus-5-6",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "claude-opus-5-6",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.6, released 2026-12-21 at the 5.5 price: https://platform.claude.com/docs/en/build-with-claude/effort (retrieved 2026-12-21). Minimum Claude Code 2.1.354, the first version whose changelog adds the model; on 2026-12-21 agent-runner-01 with the runner login answered claude -p --model claude-opus-5-6 on 2.1.354 and modelUsage named the requested model, while 2.1.327 returned unrecognized_model. Since 2026-12-21 the Claude Code default for feature, bug, chore and large cards (cliTaskDefaults) by owner decision of that day, at the effort levels Opus 5.5 had. Provisional: no local measurement of Opus 5.6 exists yet, and the Opus 5.5 fleet cohort is not copied to it. This adds no Codex score-band route, provider-fallback equivalence or automatic migration."
+    },
+    {
       "canonicalId": "claude-opus-5-5",
       "aliases": [],
       "providerId": "anthropic",
@@ -377,7 +399,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.5. Claude Code 2.1.281 execution reported the canonical model in modelUsage; 2.1.270 silently fell back after an unrecognized-model warning, so 2.1.281 is the minimum observed CLI version. Selectable for explicit evaluation, compatibility comparison, and operator-pinned core tasks; no comparable local completion or review cohort is available. This support adds no default tier, fallback equivalence, or automatic migration."
+      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.5. Claude Code 2.1.281 execution reported the canonical model in modelUsage; 2.1.270 silently fell back after an unrecognized-model warning, so 2.1.281 is the minimum observed CLI version. Claude Code default for feature, bug, chore and large cards (cliTaskDefaults) from 2026-12-08 to 2026-12-21, backed by the 28-day fleet cohort to 2026-11-17; that cohort stays recorded under Opus 5.5. Opus 5.6 replaced it as default on 2026-12-21 (owner decision); Opus 5.5 stays selectable for explicit pins and the Sonnet trial baseline. This adds no Codex score-band route, provider-fallback equivalence or automatic migration."
     },
     {
       "canonicalId": "gpt-5.4-mini",
@@ -394,14 +416,37 @@
         "medium",
         "high"
       ],
-      "routingStatus": "selectable",
+      "routingStatus": "unsupported",
       "evidenceStatus": "provisional",
       "provisional": true,
       "capabilityTier": "light",
-      "workflowRoles": [
-        "boundedPipelineDecision"
+      "workflowRoles": [],
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
+    },
+    {
+      "canonicalId": "claude-sonnet-5-6",
+      "aliases": [],
+      "minimumCliVersion": "2.1.354",
+      "providerId": "anthropic",
+      "cliId": "claude-code",
+      "priceCatalogId": "claude-sonnet-5-6",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "claude-sonnet-5-6",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
       ],
-      "note": "Role exception for bounded decisions over compact structured evidence; not a core-task route. Availability warning (TE-59, 2026-09-29): OpenAI retired gpt-5.4-mini from Codex with ChatGPT sign-in on 2026-08-31, and a runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400. The route still resolves for API-key Codex; replacing it (OpenAI names gpt-6-luna) is an open policy decision."
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Sonnet 5.6, released 2026-12-21 at the 5.5 price: https://platform.claude.com/docs/en/build-with-claude/effort (retrieved 2026-12-21). Minimum Claude Code 2.1.354, the first version whose changelog adds the model; on 2026-12-21 agent-runner-01 with the runner login answered claude -p --model claude-sonnet-5-6 on 2.1.354 and modelUsage named the requested model, while 2.1.327 returned unrecognized_model. Replaces Sonnet 5.5 in the effort dial's creative rungs by owner decision of 2026-12-21, at the same effort levels. Provisional: no local or benchmark measurement of Sonnet 5.6 is recorded yet. Selectable for explicit evaluation and operator-pinned core tasks; no Claude task default, default route, provider fallback or automatic migration."
     },
     {
       "canonicalId": "claude-sonnet-5-5",
@@ -426,7 +471,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Claude Code documents low/medium/high/xhigh/max with default medium: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Minimum Claude Code 2.1.284; 2.1.281 returned unrecognized_model on 2026-09-29. Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-sonnet-5-5 answered on 2026-10-20. Selectable for explicit evaluation and operator-pinned core tasks only; no correctness-floor equivalence, default route, provider fallback or automatic migration."
+      "note": "Claude Code documents low/medium/high/xhigh/max with default medium: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Minimum Claude Code 2.1.284; 2.1.281 returned unrecognized_model on 2026-09-29. Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-sonnet-5-5 answered on 2026-10-20. Selectable for explicit evaluation and operator-pinned core tasks only, including the 2026-12-08 medium trial arm; no Claude task default, correctness-floor equivalence, default route, provider fallback or automatic migration. Sonnet 5.6 replaced it in the effort dial's creative rungs on 2026-12-21 (owner decision); Sonnet 5.5 stays selectable and keeps the trial arm."
     },
     {
       "canonicalId": "claude-sonnet-5",
@@ -700,7 +745,7 @@
       "provisional": false,
       "capabilityTier": "balanced",
       "workflowRoles": [],
-      "note": "Known to the CLI/price catalog but not a route in policy version 2026-07-24. Retires from ChatGPT, ChatGPT Work and Codex with ChatGPT sign-in on 2026-10-14 (API unaffected). Ladder refreshed 2026-09-29 (TE-59): the Codex CLI lists low through xhigh; minimal failed on the runner because Codex's web_search tool is incompatible with it."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5.5-pro",
@@ -722,7 +767,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Known to the API/price catalog but not a route in policy version 2026-07-24."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5.5-cyber-preview",
@@ -746,7 +791,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Limited-preview model for separately approved defenders; catalog coverage does not make it a selectable route in policy version 2026-07-24."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5",
@@ -768,7 +813,7 @@
       "provisional": false,
       "capabilityTier": "balanced",
       "workflowRoles": [],
-      "note": "Known to the CLI/price catalog but not a route in policy version 2026-07-24."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5-codex",
@@ -788,7 +833,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Known to the CLI/price catalog but not a route in policy version 2026-07-24."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-6.1-terra",
@@ -808,12 +853,13 @@
       "routingStatus": "selectable",
       "evidenceStatus": "provisional",
       "provisional": true,
-      "capabilityTier": "frontier",
+      "capabilityTier": "balanced",
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. Compare identical coding cases against GPT-5.6 Terra before changing the 21\u201350 tier.",
-      "minimumCliVersion": "0.166.0"
+      "note": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. TE-82: balanced coding tier; TB4.1 53.33 between Luna 15.15 and Sol 60.91. Vendor CLI minimum 0.159.0; retain fleet-tested floor 0.166.0. https://learn.chatgpt.com/docs/models retrieved 2026-11-17. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "minimumCliVersion": "0.166.0",
+      "testOnly": true
     },
     {
       "canonicalId": "gemini-4-carbon",
@@ -833,7 +879,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Announcement-only internal reference. No public Gemini API model ID or tariff. Restricted; never selectable.",
+      "note": "Fleet access remains restricted. Google confirms paid API GA on 2026-11-10 and routes the deprecated Argon API ID to Carbon from 2026-12-15. The direct API tariff is available for costing. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
       "testOnly": true
     },
     {
@@ -867,7 +913,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs.",
       "testOnly": true
     },
     {
@@ -937,14 +983,272 @@
       "workflowRoles": [],
       "note": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
       "testOnly": true
+    },
+    {
+      "canonicalId": "claude-fable-5-2",
+      "aliases": [],
+      "providerId": "anthropic",
+      "cliId": "claude-code",
+      "priceCatalogId": "claude-fable-5-2",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "claude-fable-5-2",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "frontier",
+      "workflowRoles": [],
+      "note": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. ",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "claude-mythos-5-2",
+      "aliases": [],
+      "providerId": "anthropic",
+      "cliId": "claude-code",
+      "priceCatalogId": "claude-mythos-5-2",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "claude-mythos-5-2",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "frontier",
+      "workflowRoles": [],
+      "note": "TE-82 inventory only. Provider requires verified organization access. [V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. Organization verification required.",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gpt-6.2-sol",
+      "aliases": [],
+      "providerId": "openai",
+      "cliId": "codex",
+      "priceCatalogId": "gpt-6.2-sol",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gpt-6.2-sol",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "routingStatus": "selectable",
+      "evidenceStatus": "observed",
+      "provisional": false,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask",
+        "boundedPipelineDecision"
+      ],
+      "note": "Fleet baseline by the 13 December 2026 owner decision. Codex supports low, medium, high, xhigh and max. Historical cohorts inform cost estimates; GPT-6.2 Sol outcome costs are not measured here.",
+      "testOnly": false
+    },
+    {
+      "canonicalId": "gpt-6.2-astra",
+      "aliases": [],
+      "providerId": "openai",
+      "cliId": "codex",
+      "priceCatalogId": "gpt-6.2-astra",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gpt-6.2-astra",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Explicit pins and hard or creative escalation. Terminal-Bench 4.1 and AA-3D provide evidence at max. Fleet outcomes and equivalence as a provider fallback remain unvalidated.",
+      "testOnly": false
+    },
+    {
+      "canonicalId": "gpt-6.3-astra",
+      "aliases": [],
+      "minimumCliVersion": "0.177.1",
+      "providerId": "openai",
+      "cliId": "codex",
+      "priceCatalogId": "gpt-6.3-astra",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gpt-6.3-astra",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Test-only operator pin. Runner-01 reports Codex CLI 0.177.1 or later, medium default and 272,000-token default context. Persistent is a separate Codex mode. [V] Codex model guide retrieved 2026-12-15: https://developers.openai.com/codex/models",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gpt-6-cyber",
+      "aliases": [],
+      "providerId": "openai",
+      "cliId": "codex",
+      "priceCatalogId": "gpt-6-cyber",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gpt-6-cyber",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "frontier",
+      "workflowRoles": [],
+      "note": "TE-82 inventory only. Provider requires verified organization access. [V] Restricted Daybreak model; no general routing. Long-context cache-write costs are unsupported by the published tariff.",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gemini-4-hydrogen",
+      "aliases": [],
+      "providerId": "google",
+      "cliId": "antigravity",
+      "priceCatalogId": "gemini-4-hydrogen",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gemini-4-hydrogen",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "balanced",
+      "workflowRoles": [],
+      "note": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] API GA 2026-11-12. low/medium/high/xhigh; high default. No local coding cohort.",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gemini-4-neon",
+      "aliases": [],
+      "providerId": "google",
+      "cliId": "antigravity",
+      "priceCatalogId": "gemini-4-neon",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gemini-4-neon",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Test-only provisional operator pin. Google announced Antigravity CLI rollout on 2026-11-18 for Pro and Ultra, and lists high as the default. Fleet execution has not been validated. Source: https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gemini-3.6-flash",
+      "aliases": [],
+      "providerId": "google",
+      "cliId": "antigravity",
+      "priceCatalogId": "gemini-3.6-flash",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gemini-3.6-flash",
+      "supportedThinkingLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "balanced",
+      "workflowRoles": [],
+      "note": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gemini-3.5-flash-lite",
+      "aliases": [],
+      "providerId": "google",
+      "cliId": "antigravity",
+      "priceCatalogId": "gemini-3.5-flash-lite",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gemini-3.5-flash-lite",
+      "supportedThinkingLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "light",
+      "workflowRoles": [],
+      "note": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gemini-3.1-pro-preview",
+      "aliases": [],
+      "providerId": "google",
+      "cliId": "antigravity",
+      "priceCatalogId": "gemini-3.1-pro-preview",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gemini-3.1-pro-preview",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "balanced",
+      "workflowRoles": [],
+      "note": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
+      "testOnly": true
     }
   ],
   "routes": [
     {
-      "id": "luna-medium",
-      "label": "Luna / medium",
-      "modelId": "gpt-6-luna",
-      "thinkingLevel": "medium",
+      "id": "sol-low",
+      "label": "Sol / low",
+      "modelId": "gpt-6.2-sol",
+      "thinkingLevel": "low",
       "workflowRole": "coreTask",
       "minimumScore": 0,
       "maximumScore": 20,
@@ -966,9 +1270,9 @@
       ]
     },
     {
-      "id": "terra-medium",
-      "label": "Terra / medium",
-      "modelId": "gpt-5.6-terra",
+      "id": "sol-medium",
+      "label": "Sol / medium",
+      "modelId": "gpt-6.2-sol",
       "thinkingLevel": "medium",
       "workflowRole": "coreTask",
       "minimumScore": 21,
@@ -989,10 +1293,10 @@
       ]
     },
     {
-      "id": "sol-medium",
-      "label": "Sol / medium",
-      "modelId": "gpt-6-sol",
-      "thinkingLevel": "medium",
+      "id": "sol-high",
+      "label": "Sol / high",
+      "modelId": "gpt-6.2-sol",
+      "thinkingLevel": "high",
       "workflowRole": "coreTask",
       "minimumScore": 51,
       "maximumScore": 69,
@@ -1012,7 +1316,7 @@
     {
       "id": "sol-xhigh",
       "label": "Sol / xhigh",
-      "modelId": "gpt-6-sol",
+      "modelId": "gpt-6.2-sol",
       "thinkingLevel": "xhigh",
       "workflowRole": "coreTask",
       "minimumScore": 70,
@@ -1034,10 +1338,10 @@
       ]
     },
     {
-      "id": "mini-high",
-      "label": "Mini / high",
-      "modelId": "gpt-5.4-mini",
-      "thinkingLevel": "high",
+      "id": "sol-bounded-low",
+      "label": "Sol / low (bounded decision)",
+      "modelId": "gpt-6.2-sol",
+      "thinkingLevel": "low",
       "workflowRole": "boundedPipelineDecision",
       "rank": 0,
       "evidenceStatus": "provisional",
@@ -1058,8 +1362,8 @@
     {
       "id": "claude-sonnet-5-high",
       "forRouteIds": [
-        "terra-medium",
-        "sol-medium"
+        "sol-medium",
+        "sol-high"
       ],
       "notForRouteIds": [
         "sol-xhigh"
@@ -1068,7 +1372,163 @@
       "thinkingLevel": "high",
       "evidenceStatus": "provisional",
       "provisional": true,
-      "note": "Small favorable feature cohort. This is not evidence of equivalence to the Sol/xhigh correctness floor."
+      "note": "Small favorable feature cohort. Provider fallback for the two middle score bands. The correctness floor has no equivalent provider fallback."
+    }
+  ],
+  "cliTaskDefaults": [
+    {
+      "cliId": "claude-code",
+      "decidedOn": "2026-12-21",
+      "effortDialPosition": 50,
+      "hardTaskType": "large",
+      "hardCardTriggers": [
+        "p0",
+        "fencing",
+        "leaseOwnership",
+        "staleWriteRejection",
+        "distributedAuthority",
+        "securityBoundary",
+        "security",
+        "credibleDataLoss",
+        "concurrency",
+        "subtleConcurrentStateMachine",
+        "broadArchitecturalReconstruction",
+        "unclearBug"
+      ],
+      "hardScoreRouteId": "sol-xhigh",
+      "tasks": [
+        {
+          "taskType": "feature",
+          "modelId": "claude-opus-5-6",
+          "thinkingLevel": "medium",
+          "effortDialWorkClass": "feature-logic",
+          "effortDialConditions": [],
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "Owner decision of 2026-12-21: Opus 5.6 replaces Opus 5.5 at the same level. Provisional until an Opus 5.6 cohort is measured. The level rests on fleet cohort F for Opus 5.5 (20 Oct to 17 Nov 2026, median per accepted card: Opus 5.5 medium 51 cards, 50/51 first review passed, 4.57 USD, 11.9 M tokens), which stays recorded under Opus 5.5. Vendor: Anthropic names Opus 5.6 the model to start with and Claude Code 2.1.354 makes it the default Opus on most plans and providers."
+        },
+        {
+          "taskType": "bug",
+          "modelId": "claude-opus-5-6",
+          "thinkingLevel": "medium",
+          "effortDialWorkClass": "feature-logic",
+          "effortDialConditions": [],
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "A bug with a known cause is feature logic in the effort dial and shares the feature default and evidence. An unclear bug is a hard-card trigger and runs the large default."
+        },
+        {
+          "taskType": "chore",
+          "modelId": "claude-opus-5-6",
+          "thinkingLevel": "low",
+          "effortDialWorkClass": "mechanical",
+          "effortDialConditions": [],
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "Owner decision of 2026-12-21: Opus 5.6 replaces Opus 5.5 at the same level. Provisional until an Opus 5.6 cohort is measured. The level rests on the Opus 5.5 fleet cohort (Opus 5.5 low 16 cards, 16/16 first review passed, 1.58 USD, 3.0 M tokens). Haiku 5.5 stays an operator pin for pure docs, configuration and classification; it collapses on hard reasoning at low and medium effort (ARC-AGI-2)."
+        },
+        {
+          "taskType": "large",
+          "modelId": "claude-opus-5-6",
+          "thinkingLevel": "high",
+          "effortDialWorkClass": "hard",
+          "effortDialConditions": [],
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "Owner decision of 2026-12-21: Opus 5.6 replaces Opus 5.5 at the same level. Provisional until an Opus 5.6 cohort is measured. The level rests on the Opus 5.5 fleet cohort (Opus 5.5 high 77 cards, 69/76 first review passed, 9.65 USD, 25.5 M tokens). Also the default of every hard card. This is a Claude Code default, not a provider equivalence to Sol/xhigh."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "claude-sonnet-5-5-medium-trial",
+          "taskTypes": [
+            "feature",
+            "bug"
+          ],
+          "modelId": "claude-sonnet-5-5",
+          "thinkingLevel": "medium",
+          "evidenceClass": "M",
+          "evidenceStatus": "provisional",
+          "note": "Measurement arm against Opus 5.5 medium; see the 2026-12-08 section of the policy. Never selected automatically. Third-party evidence only: Terminal-Bench 4.1 costs 22.22 USD per trial against Opus 5.5 14.30 at max, about twice the output tokens, so the 50% token discount does not carry over to coding. No fleet cohort."
+        }
+      ]
+    },
+    {
+      "cliId": "codex",
+      "decidedOn": "2026-12-13",
+      "effortDialPosition": 50,
+      "hardTaskType": "large",
+      "hardCardTriggers": [
+        "p0",
+        "fencing",
+        "leaseOwnership",
+        "staleWriteRejection",
+        "distributedAuthority",
+        "securityBoundary",
+        "security",
+        "credibleDataLoss",
+        "concurrency",
+        "subtleConcurrentStateMachine",
+        "broadArchitecturalReconstruction",
+        "unclearBug"
+      ],
+      "hardScoreRouteId": "sol-xhigh",
+      "tasks": [
+        {
+          "taskType": "feature",
+          "modelId": "gpt-6.2-sol",
+          "thinkingLevel": "medium",
+          "effortDialWorkClass": "feature-logic",
+          "effortDialConditions": [],
+          "evidenceClass": "P",
+          "evidenceStatus": "provisional",
+          "note": "Stable fleet model at the standard dial position."
+        },
+        {
+          "taskType": "bug",
+          "modelId": "gpt-6.2-sol",
+          "thinkingLevel": "medium",
+          "effortDialWorkClass": "feature-logic",
+          "effortDialConditions": [],
+          "evidenceClass": "P",
+          "evidenceStatus": "provisional",
+          "note": "Known-cause bugs use the standard feature setting."
+        },
+        {
+          "taskType": "chore",
+          "modelId": "gpt-6.2-sol",
+          "thinkingLevel": "low",
+          "effortDialWorkClass": "mechanical",
+          "effortDialConditions": [],
+          "evidenceClass": "P",
+          "evidenceStatus": "provisional",
+          "note": "Mechanical work uses the low setting at the standard dial position."
+        },
+        {
+          "taskType": "large",
+          "modelId": "gpt-6.2-sol",
+          "thinkingLevel": "xhigh",
+          "effortDialWorkClass": "hard",
+          "effortDialConditions": [],
+          "evidenceClass": "P",
+          "evidenceStatus": "provisional",
+          "note": "Hard cards retain the xhigh correctness floor."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "gpt-6.3-astra-medium-candidate",
+          "taskTypes": [
+            "feature",
+            "bug"
+          ],
+          "modelId": "gpt-6.3-astra",
+          "thinkingLevel": "medium",
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "Recorded for explicit evaluation using the TE-106 test-only pin. No fleet routing, fallback or automatic migration."
+        }
+      ]
     }
   ],
   "scoringCriteria": [
@@ -1113,7 +1573,7 @@
     },
     {
       "id": "broadContract",
-      "minimumRouteId": "sol-medium",
+      "minimumRouteId": "sol-high",
       "triggers": [
         "publicProtocol",
         "persistentStateMigration",
@@ -1122,15 +1582,15 @@
     },
     {
       "id": "unclearBug",
-      "minimumRouteId": "terra-medium",
+      "minimumRouteId": "sol-medium",
       "triggers": [
         "unclearBug"
       ]
     }
   ],
   "workflowConstraints": {
-    "boundedPipelineDefaultRouteId": "mini-high",
-    "ambiguousOrUnboundedAuthorizingDecisionMinimumRouteId": "sol-medium",
+    "boundedPipelineDefaultRouteId": "sol-bounded-low",
+    "ambiguousOrUnboundedAuthorizingDecisionMinimumRouteId": "sol-high",
     "authorizingDecisionTriggers": [
       "destructiveAction",
       "securityAction",

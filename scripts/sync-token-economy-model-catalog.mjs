@@ -59,10 +59,8 @@ async function validateSnapshot(snapshot) {
   for (const model of policy.models) {
     if (!priced.has(model.priceCatalogId)) fail(`Routing model ${model.canonicalId} has no price-catalog row.`);
   }
-  const routed = new Set(policy.models.map(model => model.priceCatalogId));
-  for (const price of prices) {
-    if (!routed.has(price.modelId)) fail(`Price model ${price.modelId} has no routing-policy row.`);
-  }
+  // Token Economy also prices models no CLI routes (for example GLM and MiMo), so a price row
+  // without a routing row is valid. ReviewPriceCatalog prices them; the picker never offers them.
   return local;
 }
 

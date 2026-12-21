@@ -23,6 +23,8 @@ public sealed class PromptSizeTierPricingTests
     [InlineData("gpt-6.1-terra", "codex", "2026-10-26", "2026-10-26", "0.111")]
     [InlineData("claude-sonnet-5-5", "claude", "2026-09-28", "2026-09-28", "0.222")]
     [InlineData("claude-opus-5-5", "claude", "2026-09-22", "2026-09-22", "0.444")]
+    [InlineData("claude-sonnet-5-6", "claude", "2026-12-21", "2026-12-21", "0.222")]
+    [InlineData("claude-opus-5-6", "claude", "2026-12-21", "2026-12-21", "0.444")]
     [InlineData("gpt-6-sol", "codex", "2026-09-22", "2026-09-22", "0.224")]
     [InlineData("gpt-6-luna", "codex", "2026-09-22", "2026-09-22", "0.0112")]
     public async Task Entries_without_a_stored_cost_are_repriced_at_query_time_from_the_dated_tariff(

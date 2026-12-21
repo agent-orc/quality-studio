@@ -15,6 +15,10 @@ public sealed class ReviewModelCatalogTests
     [InlineData("claude-sonnet-5-5", null, "2.1.284", false, true)]
     [InlineData("claude-sonnet-5-5", null, "2.1.305", false, true)]
     [InlineData("claude-sonnet-5-5", null, null, false, false)]
+    [InlineData("claude-opus-5-6", null, "2.1.353", false, false)]
+    [InlineData("claude-opus-5-6", null, "2.1.354", false, true)]
+    [InlineData("claude-sonnet-5-6", null, "2.1.353", false, false)]
+    [InlineData("claude-sonnet-5-6", null, "2.1.354", false, true)]
     public void Installed_cli_support_gates_picker_and_explicit_selection_without_removing_prices(
         string modelId, string? codexVersion, string? claudeVersion, bool listed, bool expectedAvailable)
     {
@@ -67,11 +71,9 @@ public sealed class ReviewModelCatalogTests
     }
 
     [Theory]
+    [InlineData("gpt-6.2-sol", "low,medium,high,xhigh,max")]
     [InlineData("gpt-6-sol", "low,medium,high,xhigh,max,ultra")]
-    [InlineData("gpt-5.6-sol", "low,medium,high,xhigh,max,ultra")]
-    [InlineData("gpt-5.6-terra", "low,medium,high,xhigh,max,ultra")]
     [InlineData("gpt-6-luna", "low,medium,high,xhigh,max")]
-    [InlineData("gpt-5.6-luna", "low,medium,high,xhigh,max")]
     public void Refreshed_codex_ladders_accept_the_advertised_levels_and_reject_minimal(
         string modelId, string levels)
     {
@@ -153,17 +155,17 @@ public sealed class ReviewModelCatalogTests
     public void Snapshot_exposes_token_economy_provenance_and_capability_annotations()
     {
         Assert.Equal("agent-orc/token-economy", catalog.Snapshot.SourceRepository);
-        Assert.Equal("c8de755d31c806960ab81bc77ba19f9842c1c522", catalog.Snapshot.SourceCommit);
-        Assert.Equal("2026-11-01", catalog.Snapshot.PolicyVersion);
-        Assert.Equal(38, catalog.Snapshot.Models.Count);
+        Assert.Equal("769cfe2374005f5424e0ad18d090615d149f5ad1", catalog.Snapshot.SourceCommit);
+        Assert.Equal("2026-12-21", catalog.Snapshot.PolicyVersion);
+        Assert.Equal(51, catalog.Snapshot.Models.Count);
         Assert.All(catalog.Snapshot.Models.Where(model => model.AvailableForNewRuns),
             model => Assert.True(model.PriceAvailable));
         var carbon = catalog.Find("gemini-4-carbon")!;
         Assert.Equal("restricted", carbon.RoutingStatus);
-        Assert.False(carbon.PriceAvailable);
+        Assert.True(carbon.PriceAvailable);
         Assert.False(carbon.AvailableForNewRuns);
 
-        var sol = Assert.Single(catalog.Snapshot.Models, model => model.ModelId == "gpt-5.6-sol");
+        var sol = Assert.Single(catalog.Snapshot.Models, model => model.ModelId == "gpt-6.2-sol");
         Assert.Equal("codex", sol.CliType);
         Assert.Equal("frontier", sol.CapabilityTier);
         Assert.Equal("selectable", sol.RoutingStatus);
@@ -171,6 +173,32 @@ public sealed class ReviewModelCatalogTests
         Assert.Contains("xhigh", sol.SupportedThinkingLevels);
         Assert.True(sol.PriceAvailable);
         Assert.True(sol.AvailableForNewRuns);
+
+        // TE-102 retired the GPT-5.6 routes; the rows stay visible as evidence but cannot start a run.
+        Assert.Equal("unsupported", catalog.Find("gpt-5.6-sol")!.RoutingStatus);
+        Assert.False(catalog.Find("gpt-5.6-sol")!.AvailableForNewRuns);
+    }
+
+    [Theory]
+    [InlineData("claude-opus-5-6", "claude-opus-5-5")]
+    [InlineData("claude-sonnet-5-6", "claude-sonnet-5-5")]
+    public void Claude_5_6_models_are_selectable_priced_like_5_5_and_keep_5_5_selectable(string modelId, string predecessor)
+    {
+        var option = catalog.Find(modelId)!;
+        Assert.Equal("claude", option.CliType);
+        Assert.Equal("selectable", option.RoutingStatus);
+        Assert.True(option.PriceAvailable);
+        Assert.True(option.AvailableForNewRuns);
+        Assert.Equal(["low", "medium", "high", "xhigh", "max"], option.SupportedThinkingLevels);
+        Assert.True(catalog.Find(predecessor)!.AvailableForNewRuns);
+
+        // Launched on 2026-12-21 at the 5.5 rates for input, cache read, cache write and output.
+        var usage = new TokenUsage(80_000, 10_000, 20_000, 10_000, 1000);
+        var launch = new DateTimeOffset(2026, 12, 21, 0, 0, 0, TimeSpan.Zero);
+        var cost = UsageLedger.EstimateCost(modelId, usage, launch);
+        Assert.Equal("resolved", cost.Status);
+        Assert.Equal(UsageLedger.EstimateCost(predecessor, usage, launch).Total, cost.Total);
+        Assert.Equal("noPriceForDate", UsageLedger.EstimateCost(modelId, usage, launch.AddTicks(-1)).Status);
     }
 
     [Theory]
@@ -232,9 +260,9 @@ public sealed class ReviewModelCatalogTests
     [Fact]
     public void Selection_canonicalizes_alias_and_validates_thinking_level()
     {
-        var selection = catalog.Resolve("codex", "sol", "XHIGH");
+        var selection = catalog.Resolve("codex", "astra", "XHIGH");
 
-        Assert.Equal("gpt-5.6-sol", selection.Model);
+        Assert.Equal("gpt-6-astra", selection.Model);
         Assert.Equal("xhigh", selection.ThinkingLevel);
         Assert.Equal("codex", selection.CliType);
         Assert.True(selection.Catalogued);
@@ -269,13 +297,14 @@ public sealed class ReviewModelCatalogTests
         var aggregate = catalog.Recommend("code", ReviewLevel.Project, 80);
         var security = catalog.Recommend("security", ReviewLevel.File, 1);
 
-        Assert.Equal("gpt-5.6-terra", file.RecommendedModel);
-        Assert.Equal("luna-medium", file.CorrectnessFloor);
-        Assert.Equal("gpt-6-sol", aggregate.RecommendedModel);
+        Assert.Equal("gpt-6.2-sol", file.RecommendedModel);
+        Assert.Equal("medium", file.RecommendedThinkingLevel);
+        Assert.Equal("sol-low", file.CorrectnessFloor);
+        Assert.Equal("gpt-6.2-sol", aggregate.RecommendedModel);
         Assert.Equal("frontier", aggregate.CapabilityTier);
-        Assert.Equal("medium", aggregate.RecommendedThinkingLevel);
-        Assert.Equal("sol-medium", aggregate.CorrectnessFloor);
-        Assert.Equal("gpt-6-sol", security.RecommendedModel);
+        Assert.Equal("high", aggregate.RecommendedThinkingLevel);
+        Assert.Equal("sol-high", aggregate.CorrectnessFloor);
+        Assert.Equal("gpt-6.2-sol", security.RecommendedModel);
         Assert.Equal("xhigh", security.RecommendedThinkingLevel);
         Assert.Equal("sol-xhigh", security.CorrectnessFloor);
         Assert.Contains("Price and quota do not lower", security.Reason, StringComparison.Ordinal);
@@ -287,16 +316,16 @@ public sealed class ReviewModelCatalogTests
         var recommendation = catalog.Recommend("security", ReviewLevel.File, 1);
 
         Assert.True(catalog.IsBelowCorrectnessFloor(
-            catalog.Resolve("codex", "gpt-5.6-luna", "medium"), recommendation));
+            catalog.Resolve("codex", "gpt-6-luna", "medium"), recommendation));
         Assert.False(catalog.IsBelowCorrectnessFloor(
+            catalog.Resolve("codex", "gpt-6.2-sol", "xhigh"), recommendation));
+        Assert.False(catalog.IsBelowCorrectnessFloor(
+            catalog.Resolve("codex", "gpt-6.2-sol", "max"), recommendation));
+        // TE-102 re-pointed the Sol routes to gpt-6.2-sol, so gpt-6-sol qualifies at none.
+        Assert.True(catalog.IsBelowCorrectnessFloor(
             catalog.Resolve("codex", "gpt-6-sol", "xhigh"), recommendation));
-        Assert.False(catalog.IsBelowCorrectnessFloor(
-            catalog.Resolve("codex", "gpt-6-sol", "ultra"), recommendation));
-        // Token Economy 0.3.8 re-pointed the Sol routes to gpt-6-sol, so gpt-5.6-sol qualifies at none.
         Assert.True(catalog.IsBelowCorrectnessFloor(
-            catalog.Resolve("codex", "gpt-5.6-sol", "xhigh"), recommendation));
-        Assert.True(catalog.IsBelowCorrectnessFloor(
-            catalog.Resolve("codex", "gpt-5.4-mini", "high"), recommendation));
+            catalog.Resolve("codex", "gpt-6-astra", "high"), recommendation));
         Assert.True(catalog.IsBelowCorrectnessFloor(
             catalog.Resolve("codex", "gpt-6-review-preview", "high"), recommendation));
         Assert.False(catalog.IsBelowCorrectnessFloor(
@@ -304,13 +333,13 @@ public sealed class ReviewModelCatalogTests
 
         var broad = catalog.Recommend("code", ReviewLevel.Project, 20);
         Assert.True(catalog.IsBelowCorrectnessFloor(
-            catalog.Resolve("codex", "gpt-6-sol", "low"), broad));
+            catalog.Resolve("codex", "gpt-6.2-sol", "low"), broad));
         Assert.False(catalog.IsBelowCorrectnessFloor(
             catalog.Resolve("claude", "claude-sonnet-5", "high"), broad));
 
         var small = catalog.Recommend("code", ReviewLevel.File, 1);
         Assert.True(catalog.IsBelowCorrectnessFloor(
-            catalog.Resolve("codex", "gpt-5.6-luna", "low"), small));
+            catalog.Resolve("codex", "gpt-6-luna", "low"), small));
     }
 
     [Fact]
@@ -320,9 +349,9 @@ public sealed class ReviewModelCatalogTests
         var broad = catalog.Recommend("code", ReviewLevel.Project, 20);
         var sonnet = catalog.Resolve("claude", "claude-sonnet-5", "max");
 
-        // claude-sonnet-5-high is declared for terra-medium and sol-medium only, so the strongest
+        // claude-sonnet-5-high is declared for sol-medium and sol-high only, so the strongest
         // thinking level the model supports still does not reach the sol-xhigh security floor.
-        Assert.Equal("sol-medium", broad.CorrectnessFloor);
+        Assert.Equal("sol-high", broad.CorrectnessFloor);
         Assert.False(catalog.IsBelowCorrectnessFloor(sonnet, broad));
         Assert.Equal("sol-xhigh", security.CorrectnessFloor);
         Assert.True(catalog.IsBelowCorrectnessFloor(sonnet, security));
@@ -337,7 +366,7 @@ public sealed class ReviewModelCatalogTests
         };
 
         Assert.True(catalog.IsBelowCorrectnessFloor(
-            catalog.Resolve("codex", "gpt-5.6-sol", "xhigh"), recommendation));
+            catalog.Resolve("codex", "gpt-6.2-sol", "xhigh"), recommendation));
     }
 
     // Token Economy 0.3.8 promoted claude-opus-5 to a selectable core-task model, so a
@@ -377,11 +406,11 @@ public sealed class ReviewModelCatalogTests
     public void Cli_type_is_held_to_the_identifier_rule_before_it_can_reach_an_echoed_message()
     {
         var exception = Assert.Throws<ReviewModelSelectionException>(() =>
-            catalog.Resolve("codex<script>", "gpt-5.6-sol", "medium"));
+            catalog.Resolve("codex<script>", "gpt-6.2-sol", "medium"));
         Assert.DoesNotContain("<script>", exception.Message, StringComparison.Ordinal);
 
         // An unknown but well-formed CLI stays usable: it is the forward-compatibility path.
-        Assert.Equal("test-agent", catalog.Resolve("test-agent", "gpt-5.6-sol", "medium").CliType);
+        Assert.Equal("test-agent", catalog.Resolve("test-agent", "gpt-6.2-sol", "medium").CliType);
     }
 
     [Fact]
@@ -422,15 +451,58 @@ public sealed class ReviewModelCatalogTests
             Assert.Throws<ReviewModelSelectionException>(() => local.ResolveDefault("codex", recommendation));
     }
 
-    [Fact]
-    public void Default_route_for_claude_is_the_provider_fallback_declared_for_the_recommended_route()
+    // The policy's cliTaskDefaults for claude-code name Opus 5.6: the feature entry (medium) for an
+    // ordinary review and the large entry (high) when the recommendation lands on sol-xhigh.
+    [Theory]
+    [InlineData("code", ReviewLevel.File, 10, "sol-medium", "medium")]
+    [InlineData("code", ReviewLevel.Project, 80, "sol-high", "medium")]
+    [InlineData("security", ReviewLevel.File, 1, "sol-xhigh", "high")]
+    public void Default_route_for_claude_is_the_policy_task_default(
+        string kind, ReviewLevel level, int files, string floorOrRoute, string thinkingLevel)
     {
-        // Ten files of code review score into the terra-medium band, which the policy backs with
-        // its claude-sonnet-5/high fallback.
-        var recommendation = catalog.Recommend("code", ReviewLevel.File, 10);
-        Assert.Equal("gpt-5.6-terra", recommendation.RecommendedModel);
+        var recommendation = catalog.Recommend(kind, level, files);
+        Assert.Contains(floorOrRoute, new[] { recommendation.CorrectnessFloor, RouteOf(recommendation) });
 
-        var route = catalog.ResolveDefault("claude-code", recommendation);
+        foreach (var cli in new[] { "claude", "claude-code" })
+        {
+            var route = catalog.ResolveDefault(cli, recommendation);
+
+            Assert.NotNull(route);
+            Assert.Equal("claude", route.CliType);
+            Assert.Equal("claude-opus-5-6", route.Model);
+            Assert.Equal(thinkingLevel, route.ThinkingLevel);
+            Assert.True(route.Catalogued);
+        }
+    }
+
+    [Theory]
+    [InlineData("2.1.354", "claude-opus-5-6")]
+    [InlineData("2.1.353", "claude-sonnet-5")]
+    [InlineData(null, "claude-sonnet-5")]
+    public void Default_route_for_claude_needs_a_cli_that_runs_the_task_default(string? claudeVersion, string expected)
+    {
+        var local = new ReviewModelCatalog(ReviewCliAvailability.FromOutput(null, null, claudeVersion));
+        var recommendation = local.Recommend("code", ReviewLevel.File, 10);
+
+        var route = local.ResolveDefault("claude", recommendation);
+
+        Assert.NotNull(route);
+        Assert.Equal(expected, route.Model);
+        Assert.Equal(expected == "claude-opus-5-6" ? "medium" : "high", route.ThinkingLevel);
+    }
+
+    [Fact]
+    public void Default_route_for_claude_falls_back_to_the_provider_fallback_declared_for_the_recommended_route()
+    {
+        // Ten files of code review score into the sol-medium band, which the policy backs with its
+        // claude-sonnet-5/high fallback. A Claude Code older than 2.1.354 cannot run the Opus 5.6
+        // task default, so the fallback serves the run.
+        var local = new ReviewModelCatalog(ReviewCliAvailability.FromOutput(null, null, "2.1.305"));
+        var recommendation = local.Recommend("code", ReviewLevel.File, 10);
+        Assert.Equal("gpt-6.2-sol", recommendation.RecommendedModel);
+        Assert.Equal("medium", recommendation.RecommendedThinkingLevel);
+
+        var route = local.ResolveDefault("claude-code", recommendation);
 
         Assert.NotNull(route);
         Assert.Equal("claude", route.CliType);
@@ -443,18 +515,22 @@ public sealed class ReviewModelCatalogTests
     public void Default_route_for_claude_still_names_a_model_when_the_policy_withholds_every_fallback()
     {
         // Security reviews sit on the sol-xhigh floor, from which the policy excludes its claude
-        // fallback. The run still needs a real model id, and the recommendation keeps naming the
-        // floor the chosen model does not reach.
-        var recommendation = catalog.Recommend("security", ReviewLevel.File, 1);
+        // fallback. Without the Opus 5.6 task default the run still needs a real model id, and the
+        // recommendation keeps naming the floor the chosen model does not reach.
+        var local = new ReviewModelCatalog(ReviewCliAvailability.FromOutput(null, null, "2.1.305"));
+        var recommendation = local.Recommend("security", ReviewLevel.File, 1);
         Assert.Equal("sol-xhigh", recommendation.CorrectnessFloor);
 
-        var route = catalog.ResolveDefault("claude", recommendation);
+        var route = local.ResolveDefault("claude", recommendation);
 
         Assert.NotNull(route);
         Assert.Equal("claude-sonnet-5", route.Model);
         Assert.NotNull(route.ThinkingLevel);
-        Assert.True(catalog.IsBelowCorrectnessFloor(route, recommendation));
+        Assert.True(local.IsBelowCorrectnessFloor(route, recommendation));
     }
+
+    private static string RouteOf(ReviewModelRecommendation recommendation) =>
+        $"sol-{recommendation.RecommendedThinkingLevel}";
 
     [Theory]
     [InlineData("gemini")]

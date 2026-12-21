@@ -85,10 +85,16 @@ public sealed class ReviewModelCatalog
         "AgentOrchestrator.CodeQuality.catalogues.token-economy-model-prices.json";
     private const string SnapshotResource =
         "AgentOrchestrator.CodeQuality.catalogues.token-economy-model-catalog.snapshot.json";
-    private const string LunaMediumRoute = "luna-medium";
-    private const string TerraMediumRoute = "terra-medium";
+    private const string SolLowRoute = "sol-low";
     private const string SolMediumRoute = "sol-medium";
+    private const string SolHighRoute = "sol-high";
     private const string SolXhighRoute = "sol-xhigh";
+
+    /// <summary>
+    /// The policy task type a non-hard review maps to in <c>cliTaskDefaults</c>. A review reads and
+    /// judges code like a feature card; a hard review takes the set's own <c>hardTaskType</c>.
+    /// </summary>
+    private const string ReviewTaskType = "feature";
 
     /// <summary>
     /// The core-task routes <see cref="Recommend"/> can name. The synchronized policy must define
@@ -96,7 +102,7 @@ public sealed class ReviewModelCatalog
     /// zero and silently disable the gate, so the mismatch is a load-time failure instead.
     /// </summary>
     private static readonly string[] RecommendableRoutes =
-        [LunaMediumRoute, TerraMediumRoute, SolMediumRoute, SolXhighRoute];
+        [SolLowRoute, SolMediumRoute, SolHighRoute, SolXhighRoute];
 
     private static readonly HashSet<string> NewRunStatuses = ["selectable", "fallbackOnly"];
     private static readonly HashSet<string> KnownCliTypes = ["codex", "claude", "gemini", "antigravity"];
@@ -106,10 +112,12 @@ public sealed class ReviewModelCatalog
     private readonly IReadOnlyList<QualifyingRoute> qualifyingRoutes;
     private readonly IReadOnlyDictionary<string, (string Model, string ThinkingLevel)> coreRoutes;
     private readonly IReadOnlyList<ProviderFallback> providerFallbacks;
+    private readonly IReadOnlyDictionary<string, CliTaskDefaultSet> cliTaskDefaults;
 
     public ReviewModelCatalog(ReviewCliAvailability? cliAvailability = null)
     {
-        (Snapshot, thinkingRanks, coreRouteRanks, qualifyingRoutes, coreRoutes, providerFallbacks) = Load(cliAvailability);
+        (Snapshot, thinkingRanks, coreRouteRanks, qualifyingRoutes, coreRoutes, providerFallbacks, cliTaskDefaults) =
+            Load(cliAvailability);
         modelsByKey = new Dictionary<string, ReviewModelOption>(StringComparer.OrdinalIgnoreCase);
         foreach (var model in Snapshot.Models)
         {
@@ -128,6 +136,15 @@ public sealed class ReviewModelCatalog
         string ThinkingLevel,
         IReadOnlyList<string> ForRouteIds,
         IReadOnlyList<string> NotForRouteIds);
+
+    /// <summary>
+    /// The policy's per-CLI task defaults (<c>cliTaskDefaults</c>): the model and thinking level a
+    /// card of each task type runs on that CLI, and which task type a hard card takes instead.
+    /// </summary>
+    private sealed record CliTaskDefaultSet(
+        string HardTaskType,
+        string HardScoreRouteId,
+        IReadOnlyDictionary<string, (string Model, string ThinkingLevel)> Tasks);
 
     public static ReviewModelCatalog Default { get; } = new();
 
@@ -181,11 +198,14 @@ public sealed class ReviewModelCatalog
 
     /// <summary>
     /// Resolves the route a run uses when the caller named no model, so the run, its sidecars, and
-    /// its ledger entries carry a real model id. Codex runs the policy recommendation. Claude runs
-    /// the policy's provider fallback for the recommended route; when the policy withholds every
+    /// its ledger entries carry a real model id. Codex runs the policy recommendation. Any other CLI
+    /// first runs the policy's <c>cliTaskDefaults</c> entry for that CLI: the set's hard task type
+    /// when the recommendation lands on its hard-score route, otherwise the feature entry. When the
+    /// policy names no task default for the CLI, or the local CLI cannot run that model, it runs the
+    /// policy's provider fallback for the recommended route; when the policy withholds every
     /// fallback from that route (a security floor, for example) it runs the strongest
-    /// fallback-eligible claude model and the recommendation still names the floor that model does
-    /// not reach. An unavailable Codex recommendation is rejected, just like an explicit selection.
+    /// fallback-eligible model of the CLI and the recommendation still names the floor that model
+    /// does not reach. An unavailable Codex recommendation is rejected, just like an explicit selection.
     /// A CLI the policy does not route returns null: the CLI's own default serves the run
     /// and callers record <see cref="ReviewModelSource.RunnerDefault"/> instead of a guess.
     /// </summary>
@@ -203,6 +223,9 @@ public sealed class ReviewModelCatalog
         var routeId = coreRoutes.FirstOrDefault(route =>
             string.Equals(route.Value.Model, recommendation.RecommendedModel, StringComparison.Ordinal) &&
             string.Equals(route.Value.ThinkingLevel, recommendation.RecommendedThinkingLevel, StringComparison.OrdinalIgnoreCase)).Key;
+        var taskDefault = ResolveTaskDefault(cli, routeId);
+        if (taskDefault is not null) return taskDefault;
+
         var eligible = providerFallbacks
             .Select(fallback => (Fallback: fallback, Option: Find(fallback.ModelId)))
             .Where(candidate => candidate.Option is { AvailableForNewRuns: true } && candidate.Option.CliType == cli)
@@ -230,6 +253,24 @@ public sealed class ReviewModelCatalog
     }
 
     /// <summary>
+    /// The policy's task default for <paramref name="cli"/>, or null when the policy names none or the
+    /// local CLI cannot run it (an older Claude Code, for example), so the caller falls back.
+    /// </summary>
+    private ReviewModelSelection? ResolveTaskDefault(string cli, string? routeId)
+    {
+        if (!cliTaskDefaults.TryGetValue(cli, out var set)) return null;
+        var taskType = routeId is not null && string.Equals(routeId, set.HardScoreRouteId, StringComparison.Ordinal)
+            ? set.HardTaskType
+            : ReviewTaskType;
+        if (!set.Tasks.TryGetValue(taskType, out var task)) return null;
+        var option = Find(task.Model);
+        if (option is not { AvailableForNewRuns: true } || option.CliType != cli) return null;
+        var thinking = option.SupportedThinkingLevels.FirstOrDefault(level =>
+            string.Equals(level, task.ThinkingLevel, StringComparison.OrdinalIgnoreCase));
+        return thinking is null ? null : new ReviewModelSelection(cli, option.ModelId, thinking, true);
+    }
+
+    /// <summary>
     /// Applies the policy's core-task score bands and hard floors. Quota and price deliberately
     /// contribute no downward adjustment: they may influence an operator override, never the floor.
     /// </summary>
@@ -247,18 +288,18 @@ public sealed class ReviewModelCatalog
 
         var scoredRouteId = score switch
         {
-            <= 20 => LunaMediumRoute,
-            <= 50 => TerraMediumRoute,
-            <= 69 => SolMediumRoute,
+            <= 20 => SolLowRoute,
+            <= 50 => SolMediumRoute,
+            <= 69 => SolHighRoute,
             _ => SolXhighRoute,
         };
         var floorId = normalizedKind == "security"
             ? SolXhighRoute
-            : aggregate || files > 50 ? SolMediumRoute : LunaMediumRoute;
+            : aggregate || files > 50 ? SolHighRoute : SolLowRoute;
         var scoredRank = coreRouteRanks[scoredRouteId];
         var floorRank = coreRouteRanks[floorId];
         // The route ids are the score bands; the model behind each comes from the synchronized
-        // policy, so a re-pointed route (gpt-5.6-sol to gpt-6-sol) is followed without a code change.
+        // policy, so a re-pointed route (gpt-6-sol to gpt-6.2-sol) is followed without a code change.
         var (model, thinking) = coreRoutes[scoredRank >= floorRank ? scoredRouteId : floorId];
         var scopeReason = aggregate
             ? $"{level.ToString().ToLowerInvariant()} scope across {files} files"
@@ -310,7 +351,8 @@ public sealed class ReviewModelCatalog
         Dictionary<string, int> CoreRouteRanks,
         IReadOnlyList<QualifyingRoute> QualifyingRoutes,
         IReadOnlyDictionary<string, (string Model, string ThinkingLevel)> CoreRoutes,
-        IReadOnlyList<ProviderFallback> ProviderFallbacks) Load(ReviewCliAvailability? cliAvailability)
+        IReadOnlyList<ProviderFallback> ProviderFallbacks,
+        IReadOnlyDictionary<string, CliTaskDefaultSet> CliTaskDefaults) Load(ReviewCliAvailability? cliAvailability)
     {
         using var routing = JsonDocument.Parse(OpenResource(RoutingResource));
         using var prices = JsonDocument.Parse(OpenResource(PricesResource));
@@ -352,8 +394,10 @@ public sealed class ReviewModelCatalog
         var thinkingRanks = thinkingLevels
             .Select((level, rank) => (level, rank))
             .ToDictionary(item => item.level, item => item.rank, StringComparer.OrdinalIgnoreCase);
+        var knownModelIds = models.Select(model => model.ModelId).ToHashSet(StringComparer.Ordinal);
         var (coreRouteRanks, qualifyingRoutes, coreRoutes, providerFallbacks) = LoadFloorLadder(
-            routingRoot, thinkingRanks, models.Select(model => model.ModelId).ToHashSet(StringComparer.Ordinal));
+            routingRoot, thinkingRanks, knownModelIds);
+        var cliTaskDefaults = LoadCliTaskDefaults(routingRoot, thinkingRanks, knownModelIds, coreRouteRanks);
 
         return (new ReviewModelCatalogSnapshot(
                 snapshotRoot.GetProperty("schemaVersion").GetInt32(),
@@ -367,7 +411,45 @@ public sealed class ReviewModelCatalog
             coreRouteRanks,
             qualifyingRoutes,
             coreRoutes,
-            providerFallbacks);
+            providerFallbacks,
+            cliTaskDefaults);
+    }
+
+    /// <summary>
+    /// Reads the optional <c>cliTaskDefaults</c> sets keyed by normalized CLI. A model or thinking level
+    /// the policy does not catalog, or a hard-score route that is no core-task route, is a load-time
+    /// failure, like a route naming an unknown model.
+    /// </summary>
+    private static IReadOnlyDictionary<string, CliTaskDefaultSet> LoadCliTaskDefaults(
+        JsonElement routingRoot, Dictionary<string, int> thinkingRanks, HashSet<string> knownModelIds,
+        Dictionary<string, int> coreRouteRanks)
+    {
+        var sets = new Dictionary<string, CliTaskDefaultSet>(StringComparer.Ordinal);
+        if (!routingRoot.TryGetProperty("cliTaskDefaults", out var defaults)) return sets;
+        foreach (var set in defaults.EnumerateArray())
+        {
+            var cli = NormalizeCli(set.GetProperty("cliId").GetString());
+            var tasks = new Dictionary<string, (string Model, string ThinkingLevel)>(StringComparer.Ordinal);
+            foreach (var task in set.GetProperty("tasks").EnumerateArray())
+            {
+                var taskType = task.GetProperty("taskType").GetString()!;
+                var modelId = RouteModelId(knownModelIds, task, $"{cli}/{taskType}");
+                var thinkingLevel = task.GetProperty("thinkingLevel").GetString()!;
+                ThinkingRank(thinkingRanks, thinkingLevel);
+                if (!tasks.TryAdd(taskType, (modelId, thinkingLevel)))
+                    throw new InvalidOperationException($"Routing policy declares task default '{cli}/{taskType}' more than once.");
+            }
+            var hardScoreRouteId = set.GetProperty("hardScoreRouteId").GetString()!;
+            if (!coreRouteRanks.ContainsKey(hardScoreRouteId))
+                throw new InvalidOperationException(
+                    $"Routing policy task defaults for CLI '{cli}' name hard-score route '{hardScoreRouteId}', which is no core-task route.");
+            if (!sets.TryAdd(cli, new CliTaskDefaultSet(
+                    set.GetProperty("hardTaskType").GetString()!,
+                    hardScoreRouteId,
+                    tasks)))
+                throw new InvalidOperationException($"Routing policy declares task defaults for CLI '{cli}' more than once.");
+        }
+        return sets;
     }
 
     /// <summary>

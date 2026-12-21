@@ -1,5 +1,86 @@
 [
   {
+    "modelId": "claude-opus-5-6",
+    "releaseDate": "2026-12-21",
+    "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "displayName": "Claude Opus 5.6",
+    "vendor": "anthropic",
+    "aliases": [
+      "claude-opus-5.6"
+    ],
+    "history": [
+      {
+        "validFrom": "2026-12-21T00:00:00Z",
+        "inputPerMTok": 4,
+        "cacheReadPerMTok": 0.2,
+        "cacheWritePerMTok": 5,
+        "outputPerMTok": 20,
+        "currency": "USD",
+        "source": "Anthropic Claude Platform API pricing, the Claude Opus 5.6 overview and the release notes entry of 2026-12-21; retrieved 2026-12-21.",
+        "sourceUrls": [
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "verifiedOn": "2026-12-21",
+        "validFromBasis": "provider-announced-date",
+        "note": "Standard global Claude API rates, equal to Opus 5.5 on every component. Cache writes use the 5-minute $5/MTok tariff; cache reads use the 0.05x multiplier the pricing page gives Opus 5.6 and Opus 5.5. The same page lists the 1-hour cache write at $8/MTok and Batch at $2/$10. Fast mode at $8/$40 applies only on Claude Models on Google Cloud, not the Claude API, so this standard-rate entry does not represent it. Dates use midnight UTC as a calendar-day convention, not a published intraday billing cutover.",
+        "unconfirmed": false,
+        "cacheWriteOneHourPerMTok": 8
+      }
+    ],
+    "note": "1M context, 128K max output; adaptive thinking always on at low/medium/high/xhigh/max (medium default). Claude Code needs v2.1.354 or later: the 2.1.354 changelog adds the model (https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), agent-runner-01 with the runner login answered with --model claude-opus-5-6 on 2026-12-21 and modelUsage named the requested model; Claude Code 2.1.327 returned unrecognized_model. Claude Code default Opus since 2.1.354; Token Economy default by owner decision of 2026-12-21 without a local measurement yet.",
+    "releasePost": {
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/news/claude-opus-5-6",
+      "date": "2026-12-21",
+      "approximate": false,
+      "availability": "general",
+      "claim": "Built for long-running agentic coding and knowledge work; same price as Opus 5.5."
+    },
+    "availability": "general",
+    "lifecycleStatus": "current"
+  },
+  {
+    "modelId": "claude-sonnet-5-6",
+    "releaseDate": "2026-12-21",
+    "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+    "displayName": "Claude Sonnet 5.6",
+    "vendor": "anthropic",
+    "history": [
+      {
+        "validFrom": "2026-12-21T00:00:00Z",
+        "inputPerMTok": 2,
+        "cacheReadPerMTok": 0.1,
+        "cacheWritePerMTok": 2.5,
+        "outputPerMTok": 10,
+        "currency": "USD",
+        "source": "Anthropic Claude Platform API pricing, the Claude Sonnet 5.6 overview and the release notes entry of 2026-12-21; retrieved 2026-12-21.",
+        "sourceUrls": [
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "verifiedOn": "2026-12-21",
+        "validFromBasis": "provider-announced-date",
+        "note": "Standard global Claude API rates, equal to Sonnet 5.5 on every component. Cache reads use the 0.05x multiplier ($0.10/MTok); five-minute write $2.50, one-hour write $4; Batch $1/$5. The pricing page lists no fast mode for Sonnet 5.6. Dates use midnight UTC as a calendar-day convention.",
+        "unconfirmed": false,
+        "cacheWriteOneHourPerMTok": 4
+      }
+    ],
+    "note": "1M context, 128K max output; adaptive thinking always on at low/medium/high/xhigh/max (medium default; the release notes say Sonnet 5.5 defaulted to high). Claude Code needs v2.1.354 or later: the 2.1.354 changelog adds the model (https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), agent-runner-01 with the runner login answered with --model claude-sonnet-5-6 on 2026-12-21 and modelUsage named the requested model; Claude Code 2.1.327 returned unrecognized_model. Token Economy default Sonnet by owner decision of 2026-12-21 without a local measurement yet.",
+    "releasePost": {
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/news/claude-sonnet-5-6",
+      "date": "2026-12-21",
+      "approximate": false,
+      "availability": "general",
+      "claim": "Built for well-scoped coding, agent and enterprise workloads; same price as Sonnet 5.5."
+    },
+    "availability": "general",
+    "lifecycleStatus": "current"
+  },
+  {
     "modelId": "claude-sonnet-5-5",
     "releaseDate": "2026-09-28",
     "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
@@ -13,19 +94,19 @@
         "cacheWritePerMTok": 2.5,
         "outputPerMTok": 10,
         "currency": "USD",
-        "source": "Anthropic pricing and Sonnet 5.5 overview checked in Chromium on 2026-11-02; corrects prior catalogue transcription.",
+        "source": "Anthropic pricing and Sonnet 5.5 overview checked in Chromium on 2026-11-02; corrects prior catalogue transcription. Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Sonnet 5.5 overview.",
         "sourceUrls": [
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
         ],
-        "verifiedOn": "2026-11-02",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Correction to original 2026-09-28 tariff: cache reads are 0.05x input ($0.10/MTok), not $0.20. Five-minute write $2.50; one-hour write $4. Dates use midnight UTC as calendar-day convention.",
         "unconfirmed": false,
         "cacheWriteOneHourPerMTok": 4
       }
     ],
-    "note": "Current Sonnet since 2026-09-28 at the Sonnet 5 price. Claude Code needs v2.1.284 or later; a 2026-09-29 probe with Claude Code 2.1.281 returned unrecognized_model.",
+    "note": "Current Sonnet since 2026-09-28 at the Sonnet 5 price. Claude Code needs v2.1.284 or later; a 2026-09-29 probe with Claude Code 2.1.281 returned unrecognized_model. Anthropic's model overview labels it Legacy since Sonnet 5.6 was released on 2026-12-21 at the same price (retrieved 2026-12-21); the model stays active and priced, and the routing defaults moved to Sonnet 5.6 by owner decision that day.",
     "releasePost": {
       "title": "Introducing Claude Sonnet 5.5",
       "url": "https://www.anthropic.com/claude-sonnet-5-5",
@@ -54,13 +135,13 @@
         "cacheWritePerMTok": 5,
         "outputPerMTok": 20,
         "currency": "USD",
-        "source": "Anthropic official pricing, model, and release evidence; retrieved 2026-09-24. https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/opus-5-5/overview; https://platform.claude.com/docs/en/release-notes/overview#september-22-2026. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/opus-5-5/overview",
+        "source": "Anthropic official pricing, model, and release evidence; retrieved 2026-09-24. https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/opus-5-5/overview; https://platform.claude.com/docs/en/release-notes/overview#september-22-2026. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/opus-5-5/overview Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Opus 5.5 overview.",
         "sourceUrls": [
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://platform.claude.com/docs/en/models/opus-5-5/overview",
           "https://platform.claude.com/docs/en/release-notes/overview#september-22-2026"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute $5/MTok tariff and cache reads use the Opus 5.5-specific 0.05x multiplier. The same source lists the 1-hour cache write at $8/MTok, Batch at $2/$10, and Claude-API-only fast mode at $8/$40; those alternate processing modes are not represented by this standard-rate entry. Dates use midnight UTC as a calendar-day convention, not a published intraday billing cutover.",
         "unconfirmed": false,
@@ -76,7 +157,8 @@
       "availability": "general"
     },
     "availability": "general",
-    "lifecycleStatus": "current"
+    "lifecycleStatus": "current",
+    "note": "Anthropic's model overview labels it Legacy since Opus 5.6 was released on 2026-12-21 at the same price (retrieved 2026-12-21); the model stays active and priced, and the routing defaults moved to Opus 5.6 by owner decision that day."
   },
   {
     "modelId": "claude-haiku-5-5",
@@ -91,13 +173,13 @@
         "outputPerMTok": 0.5,
         "cacheReadPerMTok": 0.01,
         "currency": "USD",
-        "source": "Anthropic pricing, model overview, and October 7 release notes; verified 2026-10-27.",
+        "source": "Anthropic pricing, model overview, and October 7 release notes; verified 2026-10-27. Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Haiku 5.5 overview.",
         "sourceUrls": [
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
           "https://platform.claude.com/docs/en/release-notes/overview#october-7-2026"
         ],
-        "verifiedOn": "2026-10-27",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates. Prompt size includes fresh input and cache reads/writes; above 100K the higher tariff applies to every token of the request. Cache-write rates use 5-minute retention; 1-hour writes are $0.20/$1 per MTok. Batch input/output are 50% of standard.",
         "unconfirmed": false,
@@ -162,19 +244,42 @@
         "outputPerMTok": 20,
         "cacheReadPerMTok": 0.2,
         "currency": "USD",
-        "source": "Google Gemini API announced December 1 tariff; verified 2026-10-27.",
+        "source": "Google Gemini API announced December 1 tariff; verified 2026-10-27. Re-verified on 2026-12-10 against Google Gemini Developer API pricing and the Gemini 4 Argon model pricing page.",
         "sourceUrls": [
           "https://ai.google.dev/gemini-api/docs/pricing",
           "https://ai.google.dev/gemini-api/docs/changelog",
-          "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon"
+          "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
+          "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+          "https://aistudio.google.com/docs/models/gemini-4-argon"
         ],
-        "verifiedOn": "2026-10-27",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Announced future standard paid Gemini API text rate; implicit cache reads only, explicit cache writes unsupported. API rates are not Antigravity subscription charges.",
+        "unconfirmed": false,
+        "validTo": "2027-01-11T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2027-01-12T00:00:00Z",
+        "inputPerMTok": 4,
+        "cacheReadPerMTok": 0.2,
+        "outputPerMTok": 20,
+        "cacheWriteSupported": true,
+        "cacheWritePerMTok": 5,
+        "currency": "USD",
+        "source": "[V] Google December 11 cache announcement. Write tariff calculated from Google's published 1.25x multiplier.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+          "https://aistudio.google.com/docs/models/gemini-4-argon",
+          "https://aistudio.google.com/docs/changelog#12-11-2026",
+          "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "provider-announced-date",
+        "note": "Google's default five-minute TTL for discounted reads. Eligible implicit writes cost 1.25x Standard input and may be opted out per request. Reads remain at 0.05x input. Google excludes Batch jobs and continues to disallow explicit cache objects for Gemini 4. The deprecated Argon API ID is billed at Carbon rates because Google routes it to Carbon.",
         "unconfirmed": false
       }
     ],
-    "note": "1,048,576 unified context tokens; default synchronous output 65,536, long decode up to 1,048,576. Gemini API thinking low/medium/high. Antigravity CLI rollout was announced October 13; agy 1.4.0 operator model listing observed October 16.",
+    "note": "1,048,576 unified context tokens; default synchronous output 65,536, long decode up to 1,048,576. Gemini API thinking low/medium/high. Antigravity CLI rollout was announced October 13; agy 1.4.0 operator model listing observed October 16. [V] Google marks Argon deprecated. From 2026-12-15 its AI Studio selector is removed and Gemini API calls route to Carbon at matching rates. The Antigravity CLI pin is based on separate CLI evidence.",
     "releasePost": {
       "title": "Gemini 4 Argon: Built to solve your hardest problems",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
@@ -204,13 +309,15 @@
         "outputPerMTok": 3.75,
         "cacheReadPerMTok": 0.075,
         "currency": "USD",
-        "source": "Google Gemini API pricing and September 2 release notes; verified 2026-10-27.",
+        "source": "Google Gemini API pricing and September 2 release notes; verified 2026-10-27. Re-verified on 2026-12-10 against Google Gemini Developer API pricing and the Gemini 3.8 Flash model pricing page.",
         "sourceUrls": [
           "https://ai.google.dev/gemini-api/docs/pricing",
           "https://ai.google.dev/gemini-api/docs/changelog",
-          "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash"
+          "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+          "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+          "https://aistudio.google.com/docs/models/gemini-3.8-flash"
         ],
-        "verifiedOn": "2026-10-27",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard paid Gemini API text rate. Explicit caching storage adds $0.50 per million tokens per hour; this time-based charge is outside ComputeCost. API rates are not Antigravity subscription charges.",
         "unconfirmed": false,
@@ -222,19 +329,21 @@
         "outputPerMTok": 7.5,
         "cacheReadPerMTok": 0.15,
         "currency": "USD",
-        "source": "Google Gemini API announced January 1 tariff; verified 2026-10-27.",
+        "source": "Google Gemini API announced January 1 tariff; verified 2026-10-27. Re-verified on 2026-12-10 against Google Gemini Developer API pricing and the Gemini 3.8 Flash model pricing page.",
         "sourceUrls": [
           "https://ai.google.dev/gemini-api/docs/pricing",
           "https://ai.google.dev/gemini-api/docs/changelog",
-          "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash"
+          "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+          "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+          "https://aistudio.google.com/docs/models/gemini-3.8-flash"
         ],
-        "verifiedOn": "2026-10-27",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Announced future standard paid Gemini API text rate. Explicit caching storage adds $1.00 per million tokens per hour; this time-based charge is outside ComputeCost. API rates are not Antigravity subscription charges.",
         "unconfirmed": false
       }
     ],
-    "note": "Antigravity announced availability September 1; Gemini API GA release notes date September 2, which begins this API tariff. Input limit 1,048,576 tokens, output limit 65,536. Gemini API thinking low/medium/high; agy 1.4.0 operator model listing observed October 16.",
+    "note": "Antigravity announced availability September 1; Gemini API GA release notes date September 2, which begins this API tariff. Input limit 1,048,576 tokens, output limit 65,536. Gemini API thinking low/medium/high; agy 1.4.0 operator model listing observed October 16. [V] From 2026-12-01 Google routes Gemini 2.5 Pro calls here at Flash rates. The listed 2027-01-01 price increase is still scheduled.",
     "releasePost": {
       "title": "Introducing Gemini 3.8 Flash and 3.8 Flash Cyber",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
@@ -260,14 +369,14 @@
         "cacheWritePerMTok": 12.5,
         "currency": "USD",
         "validFrom": "2026-09-01T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/claude-fable-and-mythos-5-1; https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/fable-5-1/overview; https://platform.claude.com/docs/en/release-notes/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/fable-5-1/overview",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/claude-fable-and-mythos-5-1; https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/fable-5-1/overview; https://platform.claude.com/docs/en/release-notes/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/fable-5-1/overview Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Fable 5.1 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/claude-fable-and-mythos-5-1",
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://platform.claude.com/docs/en/models/fable-5-1/overview",
           "https://platform.claude.com/docs/en/release-notes/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover. Fable 5.1 launch confirms $0.25 cache reads, distinct from Fable 5 at $1.",
         "unconfirmed": false,
@@ -283,7 +392,8 @@
       "availability": "general"
     },
     "availability": "general",
-    "lifecycleStatus": "current"
+    "lifecycleStatus": "superseded",
+    "note": "Superseded on the Cost Frontier by Claude Fable 5.2 (same tier, released 2026-11-09); remains an active API model."
   },
   {
     "modelId": "claude-fable-5",
@@ -299,13 +409,13 @@
         "cacheWritePerMTok": 12.5,
         "currency": "USD",
         "validFrom": "2026-06-09T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-fable-5-mythos-5; https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/fable-5/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-fable-5-mythos-5; https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/fable-5/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Fable 5 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/news/claude-fable-5-mythos-5",
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://platform.claude.com/docs/en/models/fable-5/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover.",
         "unconfirmed": false,
@@ -337,13 +447,13 @@
         "cacheWritePerMTok": 6.25,
         "currency": "USD",
         "validFrom": "2026-07-24T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-5; https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/opus-5/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-5; https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/opus-5/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Opus 5 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/news/claude-opus-5",
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://platform.claude.com/docs/en/models/opus-5/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover.",
         "unconfirmed": false,
@@ -375,14 +485,14 @@
         "cacheWritePerMTok": 2.5,
         "currency": "USD",
         "validFrom": "2026-06-30T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-sonnet-5; https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/sonnet-5/overview; https://platform.claude.com/docs/en/release-notes/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/sonnet-5/overview",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-sonnet-5; https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/sonnet-5/overview; https://platform.claude.com/docs/en/release-notes/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/sonnet-5/overview Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Sonnet 5 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/news/claude-sonnet-5",
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://platform.claude.com/docs/en/models/sonnet-5/overview",
           "https://platform.claude.com/docs/en/release-notes/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover. The planned 2026-09-01 increase to $3/$15 was cancelled on 2026-08-10 and never took effect; $2/$10 continues from launch.",
         "unconfirmed": false,
@@ -415,13 +525,14 @@
         "cacheWritePerMTok": 6.25,
         "currency": "USD",
         "validFrom": "2026-05-28T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-4-8; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-4-8; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Opus 4.8 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/news/claude-opus-4-8",
           "https://platform.claude.com/docs/en/about-claude/pricing",
-          "https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf"
+          "https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf",
+          "https://platform.claude.com/docs/en/models/opus-4-8/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover. Also corroborated by the provider list-price PDF dated 2026-05-27.",
         "unconfirmed": false,
@@ -437,7 +548,8 @@
       "availability": "general"
     },
     "availability": "general",
-    "lifecycleStatus": "superseded"
+    "lifecycleStatus": "superseded",
+    "note": " [V] Model stays active; fast mode removed 2026-11-30, after which speed:fast returns an error. Verified 2026-11-17: https://platform.claude.com/docs/en/release-notes/overview"
   },
   {
     "modelId": "claude-opus-4-7",
@@ -453,13 +565,14 @@
         "cacheWritePerMTok": 6.25,
         "currency": "USD",
         "validFrom": "2026-04-16T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-4-7; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-4-7; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Opus 4.7 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/news/claude-opus-4-7",
           "https://platform.claude.com/docs/en/about-claude/pricing",
-          "https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf"
+          "https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf",
+          "https://platform.claude.com/docs/en/models/opus-4-7/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover. Also corroborated by the provider list-price PDF dated 2026-05-27.",
         "unconfirmed": false,
@@ -481,14 +594,14 @@
         "cacheWritePerMTok": 6.25,
         "currency": "USD",
         "validFrom": "2026-02-05T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-4-6; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf; https://platform.claude.com/docs/en/models/opus-4-6/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-4-6; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf; https://platform.claude.com/docs/en/models/opus-4-6/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Opus 4.6 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/news/claude-opus-4-6",
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf",
           "https://platform.claude.com/docs/en/models/opus-4-6/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover. Also corroborated by the provider list-price PDF dated 2026-05-27.",
         "unconfirmed": false,
@@ -513,21 +626,21 @@
         "cacheWritePerMTok": 6.25,
         "currency": "USD",
         "validFrom": "2025-11-24T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-4-5; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf; https://platform.claude.com/docs/en/models/opus-4-5/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-opus-4-5; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf; https://platform.claude.com/docs/en/models/opus-4-5/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Opus 4.5 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/news/claude-opus-4-5",
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf",
           "https://platform.claude.com/docs/en/models/opus-4-5/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover. Also corroborated by the provider list-price PDF dated 2026-05-27.",
         "unconfirmed": false,
         "cacheWriteOneHourPerMTok": 10
       }
     ],
-    "note": "Standard Claude API rates are officially confirmed; earlier provisional pricing flags were corrected on 2026-09-12."
+    "note": "[V] Anthropic announced deprecation on 2026-11-23 and schedules Claude API retirement on 2027-01-22. Retrieved 2026-12-15. https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-11-23-claude-opus-4-5-model"
   },
   {
     "modelId": "claude-opus-4-1",
@@ -580,14 +693,14 @@
         "cacheWritePerMTok": 3.75,
         "currency": "USD",
         "validFrom": "2026-02-17T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-sonnet-4-6; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf; https://platform.claude.com/docs/en/models/sonnet-4-6/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-sonnet-4-6; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf; https://platform.claude.com/docs/en/models/sonnet-4-6/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Sonnet 4.6 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/news/claude-sonnet-4-6",
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf",
           "https://platform.claude.com/docs/en/models/sonnet-4-6/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover. Also corroborated by the provider list-price PDF dated 2026-05-27.",
         "unconfirmed": false,
@@ -626,7 +739,7 @@
         "cacheWriteOneHourPerMTok": 6
       }
     ],
-    "note": "Standard Claude API rates are officially confirmed; earlier provisional pricing flags were corrected on 2026-09-12."
+    "note": "[V] Retired on Anthropic-operated platforms on 2026-11-30. Amazon Bedrock bedrock-runtime still serves the deprecated model. Retrieved 2026-12-15. https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model"
   },
   {
     "modelId": "claude-haiku-4-5",
@@ -645,21 +758,21 @@
         "cacheWritePerMTok": 1.25,
         "currency": "USD",
         "validFrom": "2025-10-15T00:00:00Z",
-        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-haiku-4-5; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf; https://platform.claude.com/docs/en/models/haiku-4-5/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/haiku-4-5/overview",
+        "source": "Anthropic official pricing and release evidence; retrieved 2026-09-12. https://www.anthropic.com/news/claude-haiku-4-5; https://platform.claude.com/docs/en/about-claude/pricing; https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf; https://platform.claude.com/docs/en/models/haiku-4-5/overview. Re-verified unchanged on 2026-09-29: https://platform.claude.com/docs/en/about-claude/pricing; https://platform.claude.com/docs/en/models/haiku-4-5/overview Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Haiku 4.5 overview.",
         "sourceUrls": [
           "https://www.anthropic.com/news/claude-haiku-4-5",
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://www-cdn.anthropic.com/files/4zrzovbb/website/3684c2faafb97418665782cea0001f439f74b1d2.pdf",
           "https://platform.claude.com/docs/en/models/haiku-4-5/overview"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard global Claude API rates; cache writes use the 5-minute duration. Base input/output rates are supported at public launch; exact launch-day cache tariffs are not independently dated for every category. Current cache rates verified on 2026-09-12. Dates use midnight UTC as a calendar-day convention, not a published intraday cutover. Also corroborated by the provider list-price PDF dated 2026-05-27.",
         "unconfirmed": false,
         "cacheWriteOneHourPerMTok": 2
       }
     ],
-    "note": "Active; Anthropic commits to retirement not sooner than 2026-10-15 and has announced no deprecation (retrieved 2026-09-29).",
+    "note": "Active; Anthropic commits to retirement not sooner than 2026-10-15 and has announced no deprecation (retrieved 2026-09-29). [V] Still active; not-sooner-than 2026-10-15 is a passed minimum guarantee, not retirement. Verified 2026-11-17: https://platform.claude.com/docs/en/about-claude/model-deprecations",
     "availability": "general",
     "lifecycleStatus": "superseded"
   },
@@ -710,7 +823,36 @@
         "validFromBasis": "provider-announced-date",
         "note": "Standard short-context direct API tariff. Launch date confirmed by API changelog. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
         "unconfirmed": false,
-        "cacheWriteTwelveHourPerMTok": 25.0
+        "cacheWriteTwelveHourPerMTok": 25.0,
+        "validTo": "2026-12-09T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2026-12-10T00:00:00Z",
+        "inputPerMTok": 10.0,
+        "outputPerMTok": 50.0,
+        "cacheReadPerMTok": 1.0,
+        "cacheWritePerMTok": 12.5,
+        "cacheWriteTwelveHourPerMTok": 25.0,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 20.0,
+            "outputPerMTok": 75.0,
+            "cacheReadPerMTok": 2.0,
+            "cacheWritePerMTok": 25.0
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context) and the GPT-6 Astra model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-6-astra"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "first-observed-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
+        "unconfirmed": false
       }
     ],
     "releasePost": {
@@ -722,7 +864,8 @@
       "availability": "general"
     },
     "availability": "general",
-    "lifecycleStatus": "current"
+    "lifecycleStatus": "superseded",
+    "note": "Superseded on the Cost Frontier by GPT-6.2 Astra (same tier, released 2026-11-17); remains an active API model."
   },
   {
     "modelId": "gpt-6.1-sol",
@@ -766,12 +909,14 @@
         "cacheWritePerMTok": 2.5,
         "outputPerMTok": 10,
         "currency": "USD",
-        "source": "OpenAI pricing and October 20 prompt-cache announcement, checked in Chromium on 2026-11-02. https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/changelog",
+        "source": "OpenAI pricing and October 20 prompt-cache announcement, checked in Chromium on 2026-11-02. https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/changelog Re-verified on 2026-12-10 against OpenAI API pricing (Standard, short and long context) and the GPT-6.1 Sol model page.",
         "sourceUrls": [
           "https://developers.openai.com/api/docs/pricing",
-          "https://developers.openai.com/api/docs/changelog"
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
         ],
-        "verifiedOn": "2026-11-02",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard short-context direct API tariff for prompts up to 272K input tokens. The provider pricing and model pages print the long-context tariff above 272K as $4 input, $0.20 cached input, $5 cache write and $15 output per MTok for the full request; the long-context tariff is represented by promptSizeTiers. Midnight UTC normalizes the announced calendar date, not a published intraday billing cutover. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
         "unconfirmed": false,
@@ -841,7 +986,36 @@
         "validFromBasis": "provider-announced-date",
         "note": "Standard short-context direct API tariff; OpenAI cache writes use 1.25x input. Prompts over 272K input tokens use $4 input, $0.40 cached input, $5 cache write, and $15 output per MTok for the full request. Batch and Flex are 50% of Standard; Fast mode is 2x the applicable rate. Alternate processing modes are not represented by this standard-rate entry. Dates use midnight UTC as a calendar-day convention, not a published intraday billing cutover. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
         "unconfirmed": false,
-        "cacheWriteTwelveHourPerMTok": 5.0
+        "cacheWriteTwelveHourPerMTok": 5.0,
+        "validTo": "2026-12-09T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2026-12-10T00:00:00Z",
+        "inputPerMTok": 2.0,
+        "outputPerMTok": 10.0,
+        "cacheReadPerMTok": 0.2,
+        "cacheWritePerMTok": 2.5,
+        "cacheWriteTwelveHourPerMTok": 5.0,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 4.0,
+            "outputPerMTok": 15.0,
+            "cacheReadPerMTok": 0.4,
+            "cacheWritePerMTok": 5.0
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context) and the GPT-6 Sol model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-6-sol"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "first-observed-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
+        "unconfirmed": false
       }
     ],
     "releasePost": {
@@ -898,7 +1072,36 @@
         "validFromBasis": "provider-announced-date",
         "note": "Standard short-context direct API tariff; OpenAI cache writes use 1.25x input. Prompts over 272K input tokens use $0.20 input, $0.02 cached input, $0.25 cache write, and $0.75 output per MTok for the full request. Batch and Flex are 50% of Standard; Fast mode is 2x the applicable rate. Alternate processing modes are not represented by this standard-rate entry. Dates use midnight UTC as a calendar-day convention, not a published intraday billing cutover. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
         "unconfirmed": false,
-        "cacheWriteTwelveHourPerMTok": 0.25
+        "cacheWriteTwelveHourPerMTok": 0.25,
+        "validTo": "2026-12-09T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2026-12-10T00:00:00Z",
+        "inputPerMTok": 0.1,
+        "outputPerMTok": 0.5,
+        "cacheReadPerMTok": 0.01,
+        "cacheWritePerMTok": 0.125,
+        "cacheWriteTwelveHourPerMTok": 0.25,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 0.2,
+            "outputPerMTok": 0.75,
+            "cacheReadPerMTok": 0.02,
+            "cacheWritePerMTok": 0.25
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context) and the GPT-6 Luna model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-6-luna"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "first-observed-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
+        "unconfirmed": false
       }
     ],
     "releasePost": {
@@ -978,7 +1181,36 @@
         "validFromBasis": "provider-announced-date",
         "note": "80% reduction effective July 30. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
         "unconfirmed": false,
-        "cacheWriteTwelveHourPerMTok": 0.5
+        "cacheWriteTwelveHourPerMTok": 0.5,
+        "validTo": "2026-12-09T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2026-12-10T00:00:00Z",
+        "inputPerMTok": 0.2,
+        "outputPerMTok": 1.2,
+        "cacheReadPerMTok": 0.02,
+        "cacheWritePerMTok": 0.25,
+        "cacheWriteTwelveHourPerMTok": 0.5,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 0.4,
+            "outputPerMTok": 1.8,
+            "cacheReadPerMTok": 0.04,
+            "cacheWritePerMTok": 0.5
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.6 Luna model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "first-observed-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
+        "unconfirmed": false
       }
     ],
     "releasePost": {
@@ -1058,7 +1290,36 @@
         "validFromBasis": "provider-announced-date",
         "note": "20% reduction effective July 30. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
         "unconfirmed": false,
-        "cacheWriteTwelveHourPerMTok": 5.0
+        "cacheWriteTwelveHourPerMTok": 5.0,
+        "validTo": "2026-12-09T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2026-12-10T00:00:00Z",
+        "inputPerMTok": 2.0,
+        "outputPerMTok": 12.0,
+        "cacheReadPerMTok": 0.2,
+        "cacheWritePerMTok": 2.5,
+        "cacheWriteTwelveHourPerMTok": 5.0,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 4.0,
+            "outputPerMTok": 18.0,
+            "cacheReadPerMTok": 0.4,
+            "cacheWritePerMTok": 5.0
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.6 Terra model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "first-observed-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
+        "unconfirmed": false
       }
     ],
     "releasePost": {
@@ -1140,10 +1401,39 @@
         "validFromBasis": "provider-announced-date",
         "note": "Promotion began August 21, not September 3. Guaranteed at least through November 21; no announced reversion date/rate. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
         "unconfirmed": false,
-        "cacheWriteTwelveHourPerMTok": 10.0
+        "cacheWriteTwelveHourPerMTok": 10.0,
+        "validTo": "2026-11-30T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2026-12-01T00:00:00Z",
+        "inputPerMTok": 5.0,
+        "outputPerMTok": 30.0,
+        "cacheReadPerMTok": 0.5,
+        "cacheWritePerMTok": 6.25,
+        "cacheWriteTwelveHourPerMTok": 12.5,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 10.0,
+            "outputPerMTok": 45.0,
+            "cacheReadPerMTok": 1.0,
+            "cacheWritePerMTok": 12.5
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.6 Sol model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "provider-announced-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The previously published promotion ran through November 30, 2026.",
+        "unconfirmed": false
       }
     ],
-    "note": "GPT-5.6 Sol; gpt-5.6 remains a compatibility alias. The current promotion began 2026-08-21 and is available at least through 2026-11-21; no reversion date or future rate is announced. Promotional price guaranteed at least through 2026-11-21.",
+    "note": "GPT-5.6 Sol; gpt-5.6 remains a compatibility alias. The direct API promotion ended on 2026-11-30.",
     "releasePost": {
       "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
       "url": "https://openai.com/index/gpt-5-6/",
@@ -1172,7 +1462,7 @@
         "cacheReadPerMTok": 0.075,
         "outputPerMTok": 4.5,
         "currency": "USD",
-        "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/introducing-gpt-5-4-mini-and-nano/; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/guides/prompt-caching; https://developers.openai.com/api/docs/models/gpt-5.4-mini. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing",
+        "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/introducing-gpt-5-4-mini-and-nano/; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/guides/prompt-caching; https://developers.openai.com/api/docs/models/gpt-5.4-mini. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing Re-verified on 2026-12-10 against OpenAI API pricing (Standard) and the GPT-5.4 Mini model page.",
         "sourceUrls": [
           "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
           "https://developers.openai.com/api/docs/changelog",
@@ -1180,13 +1470,14 @@
           "https://developers.openai.com/api/docs/guides/prompt-caching",
           "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Launch input/output rates unchanged in current table. Cached rate confirmed currently; no separately dated cached-rate change found. No cache-write surcharge. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
         "unconfirmed": false
       }
     ],
-    "note": "Retired from Codex with ChatGPT sign-in on 2026-08-31 (replacement: gpt-6-luna); the OpenAI API and API-key Codex are unaffected. A 2026-09-29 runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400 'not supported when using Codex with a ChatGPT account'."
+    "note": "Retired from Codex with ChatGPT sign-in on 2026-08-31 (replacement: gpt-6-luna); the OpenAI API and API-key Codex are unaffected. A 2026-09-29 runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400 'not supported when using Codex with a ChatGPT account'.",
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-5.5",
@@ -1215,6 +1506,32 @@
         "verifiedOn": "2026-09-29",
         "validFromBasis": "provider-announced-date",
         "note": "April 23 announced tariff; API first released April 24. Cached rate confirmed currently; no dated change found. No cache-write surcharge. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. API availability began on 2026-04-24; ChatGPT/Codex publication on 2026-04-23 is a separate date.",
+        "unconfirmed": false,
+        "validTo": "2026-12-09T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2026-12-10T00:00:00Z",
+        "inputPerMTok": 5.0,
+        "outputPerMTok": 30.0,
+        "cacheReadPerMTok": 0.5,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 10.0,
+            "outputPerMTok": 45.0,
+            "cacheReadPerMTok": 1.0
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.5 model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-5.5"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "first-observed-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
         "unconfirmed": false
       }
     ],
@@ -1255,9 +1572,34 @@
         "verifiedOn": "2026-09-29",
         "validFromBasis": "provider-announced-date",
         "note": "API first released April 24. No cached-input discount and no cache-write surcharge. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. API availability began on 2026-04-24; ChatGPT/Codex publication on 2026-04-23 is a separate date.",
+        "unconfirmed": false,
+        "validTo": "2026-12-09T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2026-12-10T00:00:00Z",
+        "inputPerMTok": 30.0,
+        "outputPerMTok": 180.0,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 60.0,
+            "outputPerMTok": 270.0
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.5 Pro model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-5.5-pro"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "first-observed-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
         "unconfirmed": false
       }
-    ]
+    ],
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-5.5-cyber-preview",
@@ -1275,19 +1617,21 @@
         "cacheReadPerMTok": 1.25,
         "currency": "USD",
         "validFrom": "2026-05-07T00:00:00Z",
-        "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://developers.openai.com/api/docs/pricing; https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/; https://help.openai.com/en/articles/20001259. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing",
+        "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://developers.openai.com/api/docs/pricing; https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/; https://help.openai.com/en/articles/20001259. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing Re-verified on 2026-12-10 against OpenAI API pricing (Standard).",
         "sourceUrls": [
           "https://developers.openai.com/api/docs/pricing",
           "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
-          "https://help.openai.com/en/articles/20001259"
+          "https://help.openai.com/en/articles/20001259",
+          "https://developers.openai.com/api/docs/pricing?specialized-pricing-expanded=true#specialized-models"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "release-date-inference",
         "note": "Current Standard direct API price confirmed on 2026-09-12; price effective date is inferred from the 2026-05-07 release, whose announcement gives no numeric tariff. Restricted Responses API access; not general availability. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
         "unconfirmed": false
       }
     ],
-    "note": "Restricted-access Cyber model; gpt-5.5-cyber is its pricing-table alias. Current price is confirmed, while the first historical price date remains a release-date inference."
+    "note": "Restricted-access Cyber model; gpt-5.5-cyber is its pricing-table alias. Current price is confirmed, while the first historical price date remains a release-date inference.",
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-5",
@@ -1303,14 +1647,14 @@
         "cacheReadPerMTok": 0.125,
         "outputPerMTok": 10,
         "currency": "USD",
-        "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/introducing-gpt-5-for-developers/; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing",
+        "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/introducing-gpt-5-for-developers/; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing Re-verified on 2026-12-10 against OpenAI API pricing (Standard) and the GPT-5 model page.",
         "sourceUrls": [
           "https://openai.com/index/introducing-gpt-5-for-developers/",
           "https://developers.openai.com/api/docs/changelog",
           "https://developers.openai.com/api/docs/pricing",
           "https://developers.openai.com/api/docs/models/gpt-5"
         ],
-        "verifiedOn": "2026-09-29",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Backfill omitted published price. Input/output launch rates unchanged in current table. Cached rate confirmed currently; no dated change found. Add gpt-5-2025-08-07 snapshot alias. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
         "unconfirmed": false
@@ -1318,7 +1662,8 @@
     ],
     "aliases": [
       "gpt-5-2025-08-07"
-    ]
+    ],
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-5-codex",
@@ -1334,19 +1679,20 @@
         "cacheReadPerMTok": 0.125,
         "outputPerMTok": 10,
         "currency": "USD",
-        "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://learn.chatgpt.com/docs/changelog#codex-2025-09-23; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/models/gpt-5-codex; https://developers.openai.com/api/docs/pricing",
+        "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://learn.chatgpt.com/docs/changelog#codex-2025-09-23; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/models/gpt-5-codex; https://developers.openai.com/api/docs/pricing Re-verified on 2026-12-10 against OpenAI’s GPT-5-Codex model pricing table.",
         "sourceUrls": [
           "https://learn.chatgpt.com/docs/changelog#codex-2025-09-23",
           "https://developers.openai.com/api/docs/changelog",
           "https://developers.openai.com/api/docs/models/gpt-5-codex",
           "https://developers.openai.com/api/docs/pricing"
         ],
-        "verifiedOn": "2026-09-12",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Historical API tariff; API launch September 23 followed ChatGPT-sign-in release September 15. Provider says API price equals GPT-5. API shut down July 23, 2026; open price period must not imply present availability. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. API became available on 2025-09-23 after Codex subscription access on 2025-09-15; direct API retired on 2026-07-23. Historical price resolution does not imply present availability.",
         "unconfirmed": false
       }
-    ]
+    ],
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-6.1-terra",
@@ -1359,13 +1705,14 @@
         "outputPerMTok": 5,
         "cacheReadPerMTok": 0.05,
         "currency": "USD",
-        "source": "OpenAI pricing and Terra model page checked in Chromium on 2026-11-02.",
+        "source": "OpenAI pricing and Terra model page checked in Chromium on 2026-11-02. Re-verified on 2026-12-10 against OpenAI API pricing (Standard, short and long context) and the GPT-6.1 Terra model page.",
         "sourceUrls": [
           "https://developers.openai.com/api/docs/pricing",
           "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
-          "https://developers.openai.com/api/docs/changelog"
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens"
         ],
-        "verifiedOn": "2026-11-02",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "unconfirmed": false,
         "note": "Standard short-context API rate. >272K prompt tokens: 2x input/cache, 1.5x output for full request. 30-minute and 12-hour writes shown separately. Fast 2x; regional processing 10% uplift where available.",
@@ -1394,13 +1741,74 @@
     "releaseDateSource": "https://openai.com/index/introducing-gpt-6-1-terra/",
     "availability": "general",
     "lifecycleStatus": "current",
-    "note": "1.05M context, 128K max output, June 1 2026 knowledge cutoff. API efforts none/low/medium/high/xhigh/max. Selectable Codex pin, provisional; no measured coding cohort."
+    "note": "1.05M context, 128K max output, June 1 2026 knowledge cutoff. API efforts none/low/medium/high/xhigh/max. Selectable Codex pin, provisional; no measured coding cohort. [V] https://learn.chatgpt.com/docs/models documents CLI minimum 0.159.0 (retrieved 2026-11-17). Fleet floor remains observed 0.166.0; hosts on that version since 2026-11-17 per operator."
   },
   {
     "modelId": "gemini-4-carbon",
     "displayName": "Gemini 4 Carbon",
     "vendor": "google",
-    "history": [],
+    "history": [
+      {
+        "validFrom": "2026-11-10T00:00:00Z",
+        "inputPerMTok": 2,
+        "cacheReadPerMTok": 0.1,
+        "outputPerMTok": 10,
+        "cacheWriteSupported": false,
+        "validTo": "2026-11-30T23:59:59.9999999Z",
+        "currency": "USD",
+        "source": "[V] Google November 10 and December 1 changelog and Gemini 4 implicit-cache discount.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+          "https://aistudio.google.com/docs/models/gemini-4-carbon",
+          "https://aistudio.google.com/docs/changelog#11-10-2026",
+          "https://aistudio.google.com/docs/changelog#12-01-2026",
+          "https://aistudio.google.com/docs/caching#implicit-caching"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "provider-announced-date",
+        "note": "Standard introductory tariff. The $0.10 cache read follows Google's 95% discount on the $2.00 introductory input rate. Implicit caching only.",
+        "unconfirmed": false
+      },
+      {
+        "validFrom": "2026-12-01T00:00:00Z",
+        "inputPerMTok": 4,
+        "outputPerMTok": 20,
+        "cacheReadPerMTok": 0.2,
+        "cacheWriteSupported": false,
+        "currency": "USD",
+        "source": "Google Gemini Developer API pricing, Carbon model pricing, and December 1 Gemini API release notes.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+          "https://aistudio.google.com/docs/models/gemini-4-carbon",
+          "https://aistudio.google.com/docs/changelog"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "provider-announced-date",
+        "note": "Standard paid API rate from December 1 following the introductory period. Implicit caching only.",
+        "unconfirmed": false,
+        "validTo": "2027-01-11T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2027-01-12T00:00:00Z",
+        "inputPerMTok": 4,
+        "cacheReadPerMTok": 0.2,
+        "outputPerMTok": 20,
+        "cacheWriteSupported": true,
+        "cacheWritePerMTok": 5,
+        "currency": "USD",
+        "source": "[V] Google December 11 cache announcement. Write tariff calculated from Google's published 1.25x multiplier.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+          "https://aistudio.google.com/docs/models/gemini-4-carbon",
+          "https://aistudio.google.com/docs/changelog#12-11-2026",
+          "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "provider-announced-date",
+        "note": "Google's default five-minute TTL for discounted reads. Eligible implicit writes cost 1.25x Standard input and may be opted out per request. Reads remain at 0.05x input. Google excludes Batch jobs and continues to disallow explicit cache objects for Gemini 4.",
+        "unconfirmed": false
+      }
+    ],
     "releasePost": {
       "title": "Gemini 4 Carbon: our next frontier model",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
@@ -1411,11 +1819,10 @@
     },
     "releaseDate": "2026-10-28",
     "releaseDateSource": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
-    "availability": "restricted",
-    "availabilityNote": "Restricted announcement; no public Gemini API model ID or tariff.",
+    "availability": "general",
     "priceClaims": [],
     "lifecycleStatus": "current",
-    "note": "Announcement-only internal reference; Google has published neither a Gemini API model ID nor a public API tariff. Not billable or selectable."
+    "note": "Restricted announcement on 2026-10-28, followed by paid Gemini API GA on 2026-11-10. Token Economy fleet access remains restricted."
   },
   {
     "modelId": "gpt-6-rosalind",
@@ -1438,7 +1845,35 @@
         "note": "Standard direct API list price; restricted access. Trusted-access Rosalind Research only.",
         "unconfirmed": false,
         "cacheWritePerMTok": 18.75,
-        "cacheWriteTwelveHourPerMTok": 37.5
+        "cacheWriteTwelveHourPerMTok": 37.5,
+        "validTo": "2026-12-09T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2026-12-10T00:00:00Z",
+        "inputPerMTok": 10.0,
+        "outputPerMTok": 50.0,
+        "cacheReadPerMTok": 1.0,
+        "cacheWritePerMTok": 12.5,
+        "cacheWriteTwelveHourPerMTok": 25.0,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 20.0,
+            "outputPerMTok": 75.0,
+            "cacheReadPerMTok": 2.0,
+            "cacheWritePerMTok": 25.0
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context).",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing?specialized-pricing-expanded=true#specialized-models",
+          "https://developers.openai.com/api/docs/pricing?specialized-pricing-expanded=true&specialized-context-length=long#specialized-models"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "first-observed-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
+        "unconfirmed": false
       }
     ],
     "availability": "restricted",
@@ -1513,7 +1948,7 @@
     ],
     "availability": "restricted",
     "availabilityNote": "Daybreak approval and provisioning required; the August 10 price-history start is inferred from the release announcement, not a separately published tariff start date.",
-    "lifecycleStatus": "current",
+    "lifecycleStatus": "superseded",
     "note": "Daybreak approval and provisioning required; the August 10 price-history start is inferred from the release announcement, not a separately published tariff start date.",
     "releaseDate": "2026-08-10",
     "releaseDateSource": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
@@ -1529,12 +1964,13 @@
         "outputPerMTok": 25,
         "cacheReadPerMTok": 0.5,
         "currency": "USD",
-        "source": "Provider pricing checked in Chromium on 2026-11-02.",
+        "source": "Provider pricing checked in Chromium on 2026-11-02. Re-verified on 2026-12-10 against OpenAI API pricing (Standard).",
         "sourceUrls": [
           "https://developers.openai.com/api/docs/pricing",
-          "https://openai.com/index/introducing-gpt-rosalind/"
+          "https://openai.com/index/introducing-gpt-rosalind/",
+          "https://developers.openai.com/api/docs/pricing?specialized-pricing-expanded=true#specialized-models"
         ],
-        "verifiedOn": "2026-11-02",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard direct API list price; restricted access. Trusted-access life sciences tier; October 5 is the published price effective date, not a model release date.",
         "unconfirmed": false,
@@ -1559,12 +1995,13 @@
         "outputPerMTok": 25,
         "cacheReadPerMTok": 0.5,
         "currency": "USD",
-        "source": "Provider pricing checked in Chromium on 2026-11-02.",
+        "source": "Provider pricing checked in Chromium on 2026-11-02. Re-verified on 2026-12-10 against OpenAI API pricing (Standard).",
         "sourceUrls": [
           "https://developers.openai.com/api/docs/pricing",
-          "https://openai.com/index/introducing-gpt-rosalind/"
+          "https://openai.com/index/introducing-gpt-rosalind/",
+          "https://developers.openai.com/api/docs/pricing?specialized-pricing-expanded=true#specialized-models"
         ],
-        "verifiedOn": "2026-11-02",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard direct API list price; restricted access. Trusted-access life sciences tier; October 5 is the published price effective date, not a model release date.",
         "unconfirmed": false,
@@ -1589,12 +2026,12 @@
         "outputPerMTok": 50,
         "cacheReadPerMTok": 0.25,
         "currency": "USD",
-        "source": "Provider pricing checked in Chromium on 2026-11-02.",
+        "source": "Provider pricing checked in Chromium on 2026-11-02. Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Mythos 5.1 overview.",
         "sourceUrls": [
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://platform.claude.com/docs/en/models/mythos-5-1/overview"
         ],
-        "verifiedOn": "2026-11-02",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard direct API list price; restricted access. Organization verification required; one-hour write $20.",
         "unconfirmed": false,
@@ -1620,12 +2057,12 @@
         "outputPerMTok": 50,
         "cacheReadPerMTok": 1,
         "currency": "USD",
-        "source": "Provider pricing checked in Chromium on 2026-11-02.",
+        "source": "Provider pricing checked in Chromium on 2026-11-02. Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Mythos 5 overview.",
         "sourceUrls": [
           "https://platform.claude.com/docs/en/about-claude/pricing",
           "https://platform.claude.com/docs/en/models/mythos-5/overview"
         ],
-        "verifiedOn": "2026-11-02",
+        "verifiedOn": "2026-12-10",
         "validFromBasis": "provider-announced-date",
         "note": "Standard direct API list price; restricted access. Organization verification required; superseded by Mythos 5.1; one-hour write $20.",
         "unconfirmed": false,
@@ -1639,5 +2076,659 @@
     "note": "Organization verification required; superseded by Mythos 5.1; one-hour write $20.",
     "releaseDate": "2026-06-09",
     "releaseDateSource": "https://platform.claude.com/docs/en/models/mythos-5/overview"
+  },
+  {
+    "modelId": "claude-fable-5-2",
+    "displayName": "Claude Fable 5.2",
+    "vendor": "anthropic",
+    "releaseDate": "2026-11-09",
+    "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview",
+    "history": [
+      {
+        "validFrom": "2026-11-09T00:00:00Z",
+        "inputPerMTok": 8,
+        "cacheReadPerMTok": 0.2,
+        "cacheWritePerMTok": 10,
+        "cacheWriteOneHourPerMTok": 16,
+        "outputPerMTok": 40,
+        "currency": "USD",
+        "source": "[V] Anthropic pricing, release notes and model overview; retrieved 2026-11-17. Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Fable 5.2 overview.",
+        "sourceUrls": [
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "provider-announced-date",
+        "unconfirmed": false,
+        "note": "Standard global API across 1M context. Fast mode $16 input/$80 output per MTok is a separate processing mode. Midnight UTC is a calendar-date convention."
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "note": "[V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. ",
+    "releasePost": {
+      "title": "Claude Platform release notes: November 9, 2026",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "date": "2026-11-09",
+      "approximate": false,
+      "claim": "Fable 5.2 and Mythos 5.2 launch with shared capabilities and prices; Mythos requires verification.",
+      "availability": "general"
+    }
+  },
+  {
+    "modelId": "claude-mythos-5-2",
+    "displayName": "Claude Mythos 5.2",
+    "vendor": "anthropic",
+    "releaseDate": "2026-11-09",
+    "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview",
+    "history": [
+      {
+        "validFrom": "2026-11-09T00:00:00Z",
+        "inputPerMTok": 8,
+        "cacheReadPerMTok": 0.2,
+        "cacheWritePerMTok": 10,
+        "cacheWriteOneHourPerMTok": 16,
+        "outputPerMTok": 40,
+        "currency": "USD",
+        "source": "[V] Anthropic pricing, release notes and model overview; retrieved 2026-11-17. Re-verified on 2026-12-10 against Anthropic Claude Platform API pricing and the Claude Mythos 5.2 overview.",
+        "sourceUrls": [
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+          "https://platform.claude.com/docs/en/models/mythos-5-2/overview"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "provider-announced-date",
+        "unconfirmed": false,
+        "note": "Standard global API across 1M context. Fast mode $16 input/$80 output per MTok is a separate processing mode. Midnight UTC is a calendar-date convention."
+      }
+    ],
+    "availability": "restricted",
+    "lifecycleStatus": "current",
+    "note": "[V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. Organization verification required.",
+    "releasePost": {
+      "title": "Claude Platform release notes: November 9, 2026",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "date": "2026-11-09",
+      "approximate": false,
+      "claim": "Fable 5.2 and Mythos 5.2 launch with shared capabilities and prices; Mythos requires verification.",
+      "availability": "restricted"
+    }
+  },
+  {
+    "modelId": "gpt-6.2-sol",
+    "displayName": "GPT-6.2 Sol",
+    "vendor": "openai",
+    "releaseDate": "2026-11-17",
+    "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
+    "history": [
+      {
+        "validFrom": "2026-11-17T00:00:00Z",
+        "inputPerMTok": 2,
+        "cacheReadPerMTok": 0.1,
+        "cacheWritePerMTok": 2.5,
+        "outputPerMTok": 10,
+        "currency": "USD",
+        "source": "[V] Official OpenAI API pricing and model page; retrieved 2026-11-17. Re-verified on 2026-12-10 against OpenAI API pricing (Standard, short and long context) and the GPT-6.2 Sol model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "provider-announced-date",
+        "note": "Standard short context <=272K input tokens. Above 272K the whole request uses 2x input/cache and 1.5x output. API none effort is rejected. Fast 2x; Ultrafast 3x through 2027-02-28, 6x from 2027-03-01 Pacific time. Midnight UTC is a calendar-date convention.",
+        "unconfirmed": false,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 4,
+            "cacheReadPerMTok": 0.2,
+            "cacheWritePerMTok": 5.0,
+            "outputPerMTok": 15.0
+          }
+        ],
+        "cacheWriteTwelveHourPerMTok": 5.0
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "note": "[V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff. [P] Implicator 2026-11-17 reports AA Coding Agent Index -3 points vs 6.1 Sol and SWE-Atlas-QnA-AA -14 points; raw evaluator data not pulled, no routing score. https://www.implicator.ai/openai-gpt-6-2-astra-sol-cost-per-task/",
+    "releasePost": {
+      "title": "OpenAI API changelog: GPT-6.2 Sol and GPT-6.2 Astra",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "date": "2026-11-17",
+      "approximate": false,
+      "claim": "OpenAI adds GPT-6.2 Sol at $2 / $10 and GPT-6.2 Astra at $8 / $40 per million tokens, both with a 1.05M-token context and available in Codex.",
+      "availability": "general"
+    }
+  },
+  {
+    "modelId": "gpt-6.2-astra",
+    "displayName": "GPT-6.2 Astra",
+    "vendor": "openai",
+    "releaseDate": "2026-11-17",
+    "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
+    "history": [
+      {
+        "validFrom": "2026-11-17T00:00:00Z",
+        "inputPerMTok": 8,
+        "cacheReadPerMTok": 0.4,
+        "cacheWritePerMTok": 10.0,
+        "outputPerMTok": 40,
+        "currency": "USD",
+        "source": "[V] Official OpenAI API pricing and model page; retrieved 2026-11-17. Re-verified on 2026-12-10 against OpenAI API pricing (Standard, short and long context) and the GPT-6.2 Astra model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "provider-announced-date",
+        "note": "Standard short context <=272K input tokens. Above 272K the whole request uses 2x input/cache and 1.5x output. API none effort is rejected. Fast 2x; Ultrafast 3x through 2027-02-28, 6x from 2027-03-01 Pacific time. Midnight UTC is a calendar-date convention.",
+        "unconfirmed": false,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 16,
+            "cacheReadPerMTok": 0.8,
+            "cacheWritePerMTok": 20.0,
+            "outputPerMTok": 60.0
+          }
+        ],
+        "cacheWriteTwelveHourPerMTok": 20.0
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "note": "[V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff. [P] Implicator 2026-11-17 attributes blocker-deception omission rates 22.28% vs 11.09% for 6 Astra to a system card; card not independently pulled here. Safety observation, not coding score. https://www.implicator.ai/openai-gpt-6-2-astra-sol-cost-per-task/",
+    "releasePost": {
+      "title": "OpenAI API changelog: GPT-6.2 Sol and GPT-6.2 Astra",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "date": "2026-11-17",
+      "approximate": false,
+      "claim": "OpenAI adds GPT-6.2 Sol at $2 / $10 and GPT-6.2 Astra at $8 / $40 per million tokens, both with a 1.05M-token context and available in Codex.",
+      "availability": "general"
+    }
+  },
+  {
+    "modelId": "gpt-6-cyber",
+    "displayName": "GPT-6 Cyber",
+    "vendor": "openai",
+    "releaseDate": "2026-11-05",
+    "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
+    "history": [
+      {
+        "validFrom": "2026-12-10T00:00:00Z",
+        "inputPerMTok": 20.0,
+        "outputPerMTok": 100.0,
+        "cacheReadPerMTok": 2.0,
+        "cacheWritePerMTok": 25.0,
+        "cacheWriteTwelveHourPerMTok": 50.0,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 40.0,
+            "outputPerMTok": 150.0,
+            "cacheReadPerMTok": 4.0,
+            "cacheWritePerMTok": 50.0
+          }
+        ],
+        "currency": "USD",
+        "source": "OpenAI API pricing (Standard, short and long context) and the GPT-6 Cyber model page.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing?specialized-pricing-expanded=true#specialized-models",
+          "https://developers.openai.com/api/docs/pricing?specialized-pricing-expanded=true&specialized-context-length=long#specialized-models",
+          "https://developers.openai.com/api/docs/models/gpt-6-cyber"
+        ],
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "first-observed-date",
+        "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. This is the first verified complete tariff. The provider now specifies 30-minute and 12-hour writes for both context sizes.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "restricted",
+    "lifecycleStatus": "current",
+    "availabilityNote": "Trusted Access for Cyber approval required.",
+    "note": "Restricted Daybreak model. Trusted Access for Cyber approval is required.",
+    "priceClaims": [
+      {
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "retrievedAt": "2026-11-17",
+        "inputPerMTok": 20,
+        "outputPerMTok": 100,
+        "observation": "[V] Restricted Standard short-context: $2 cache read, $25 30m write, $50 12h write. Long context: $40/$4/$150 input/read/output with no write tariff. Kept as a claim because the runtime cannot prohibit writes for only one context tier."
+      }
+    ],
+    "releasePost": {
+      "title": "GPT-6 Cyber API release",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "date": "2026-11-05",
+      "approximate": false,
+      "availability": "restricted",
+      "claim": "Trusted Access for Cyber release; approval required."
+    }
+  },
+  {
+    "modelId": "gemini-4-hydrogen",
+    "displayName": "Gemini 4 Hydrogen",
+    "vendor": "google",
+    "releaseDate": "2026-11-12",
+    "releaseDateSource": "https://ai.google.dev/gemini-api/docs/changelog",
+    "history": [
+      {
+        "validFrom": "2026-11-12T00:00:00Z",
+        "inputPerMTok": 1.5,
+        "cacheReadPerMTok": 0.075,
+        "outputPerMTok": 7.5,
+        "cacheWriteSupported": false,
+        "currency": "USD",
+        "verifiedOn": "2026-12-10",
+        "validFromBasis": "provider-announced-date",
+        "unconfirmed": false,
+        "source": "[V] Google Gemini API pricing and November 12 changelog; retrieved 2026-11-17. Re-verified on 2026-12-10 against Google Gemini Developer API pricing and the Gemini 4 Hydrogen model pricing page.",
+        "sourceUrls": [
+          "https://ai.google.dev/gemini-api/docs/pricing",
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+          "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
+        ],
+        "note": "Flat Standard paid tariff across 1M context. Implicit caching only; explicit cache writes unsupported. Output includes thinking. Earlier press lead is superseded by vendor pricing.",
+        "validTo": "2027-01-11T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2027-01-12T00:00:00Z",
+        "inputPerMTok": 1.5,
+        "cacheReadPerMTok": 0.075,
+        "outputPerMTok": 7.5,
+        "cacheWriteSupported": true,
+        "cacheWritePerMTok": 1.875,
+        "currency": "USD",
+        "source": "[V] Google December 11 cache announcement. Write tariff calculated from Google's published 1.25x multiplier.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+          "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+          "https://aistudio.google.com/docs/changelog#12-11-2026",
+          "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "provider-announced-date",
+        "note": "Google's default five-minute TTL for discounted reads. Eligible implicit writes cost 1.25x Standard input and may be opted out per request. Reads remain at 0.05x input. Google excludes Batch jobs and continues to disallow explicit cache objects for Gemini 4.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "note": "[V] API GA 2026-11-12. low/medium/high/xhigh; high default. No local coding cohort.",
+    "releasePost": {
+      "title": "Gemini API changelog: Gemini 4 Hydrogen",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "date": "2026-11-12",
+      "approximate": false,
+      "claim": "Google makes Gemini 4 Hydrogen generally available in the Gemini API at $1.50 / $7.50 per million tokens, with implicit caching only.",
+      "availability": "general"
+    }
+  },
+  {
+    "modelId": "gemini-4-neon",
+    "displayName": "Gemini 4 Neon",
+    "vendor": "google",
+    "releaseDate": "2026-11-18",
+    "releaseDateSource": "https://aistudio.google.com/docs/changelog#11-18-2026",
+    "history": [
+      {
+        "validFrom": "2026-11-18T00:00:00Z",
+        "inputPerMTok": 3,
+        "cacheReadPerMTok": 0.15,
+        "outputPerMTok": 15,
+        "cacheWriteSupported": false,
+        "currency": "USD",
+        "source": "[V] Google Standard paid pricing and November 18 API changelog.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+          "https://aistudio.google.com/docs/models/gemini-4-neon",
+          "https://aistudio.google.com/docs/changelog#11-18-2026",
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "provider-announced-date",
+        "note": "Flat across the unified context. Output includes thinking. Implicit caching only, with no separate write tariff.",
+        "unconfirmed": false,
+        "validTo": "2027-01-11T23:59:59.9999999Z"
+      },
+      {
+        "validFrom": "2027-01-12T00:00:00Z",
+        "inputPerMTok": 3,
+        "cacheReadPerMTok": 0.15,
+        "outputPerMTok": 15,
+        "cacheWriteSupported": true,
+        "cacheWritePerMTok": 3.75,
+        "currency": "USD",
+        "source": "[V] Google December 11 cache announcement. Write tariff calculated from Google's published 1.25x multiplier.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+          "https://aistudio.google.com/docs/models/gemini-4-neon",
+          "https://aistudio.google.com/docs/changelog#12-11-2026",
+          "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "provider-announced-date",
+        "note": "Google's default five-minute TTL for discounted reads. Eligible implicit writes cost 1.25x Standard input and may be opted out per request. Reads remain at 0.05x input. Google excludes Batch jobs and continues to disallow explicit cache objects for Gemini 4.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "note": "API GA and Antigravity CLI rollout on 2026-11-18. Paid API. 1,048,576 unified context tokens, 65,536 tokens per synchronous response, long decode up to the remaining context. Thinking levels low, medium, high (default), xhigh.",
+    "releasePost": {
+      "title": "Introducing Gemini 4 Neon",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "date": "2026-11-18",
+      "approximate": false,
+      "claim": "Google positions Neon between Hydrogen and Carbon and reports 65.2% cheating-adjusted accuracy on Terminal-Bench 4.1 via Artificial Analysis.",
+      "availability": "general"
+    }
+  },
+  {
+    "modelId": "gemini-3.6-flash",
+    "displayName": "Gemini 3.6 Flash",
+    "vendor": "google",
+    "releaseDate": "2026-07-21",
+    "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
+    "history": [
+      {
+        "validFrom": "2026-07-21T00:00:00Z",
+        "inputPerMTok": 0.75,
+        "cacheReadPerMTok": 0.075,
+        "outputPerMTok": 3.75,
+        "validTo": "2026-12-31T23:59:59.9999999Z",
+        "currency": "USD",
+        "source": "[V] Google Standard pricing and July 21 API release.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-3.6-flash",
+          "https://aistudio.google.com/docs/models/gemini-3.6-flash",
+          "https://aistudio.google.com/docs/changelog#07-21-2026",
+          "https://aistudio.google.com/docs/whats-new-gemini-3.6"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "release-date-inference",
+        "note": "Text rates through December 31. Explicit cache storage costs $0.50 per million tokens per hour outside token-cost computation. The July release day anchors the start of the introductory period.",
+        "unconfirmed": false
+      },
+      {
+        "validFrom": "2027-01-01T00:00:00Z",
+        "inputPerMTok": 1.5,
+        "cacheReadPerMTok": 0.15,
+        "outputPerMTok": 7.5,
+        "currency": "USD",
+        "source": "[V] Google Standard January 1 rates.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-3.6-flash",
+          "https://aistudio.google.com/docs/models/gemini-3.6-flash",
+          "https://aistudio.google.com/docs/whats-new-gemini-3.6"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "provider-announced-date",
+        "note": "Explicit cache storage costs $1.00 per million tokens per hour outside token-cost computation.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "note": "Stable text and coding endpoint. Google routes the older Gemini 3.5 Flash endpoint here. Gemini API thinking ranges from minimal to high, with medium default.",
+    "releasePost": {
+      "title": "What's new in Gemini 3.6 Flash and 3.5 Flash-Lite",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-3.6#whats-new-gemini-3-6-flash",
+      "date": "2026-07-21",
+      "approximate": false,
+      "claim": "Google reports improved token efficiency and agentic planning over Gemini 3.5 Flash.",
+      "availability": "general"
+    }
+  },
+  {
+    "modelId": "gemini-3.5-flash-lite",
+    "displayName": "Gemini 3.5 Flash-Lite",
+    "vendor": "google",
+    "releaseDate": "2026-07-21",
+    "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
+    "history": [
+      {
+        "validFrom": "2026-07-21T00:00:00Z",
+        "inputPerMTok": 0.3,
+        "cacheReadPerMTok": 0.03,
+        "outputPerMTok": 2.5,
+        "currency": "USD",
+        "source": "[V] Google Standard pricing and July 21 API release.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+          "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite",
+          "https://aistudio.google.com/docs/changelog#07-21-2026",
+          "https://aistudio.google.com/docs/whats-new-gemini-3.6"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "release-date-inference",
+        "note": "Explicit cache storage costs $1.00 per million tokens per hour outside token-cost computation. The live table confirms rates but gives no historical effective date, so the start uses the API release day.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "note": "Stable economy model for high-throughput automation and subagents. Google routes Gemini 2.5 Flash here from 2026-12-01 at Flash-Lite rates. Gemini API thinking ranges from minimal (default) to high.",
+    "releasePost": {
+      "title": "What's new in Gemini 3.6 Flash and 3.5 Flash-Lite",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-3.6#whats-new-gemini-3-5-flash-lite",
+      "date": "2026-07-21",
+      "approximate": false,
+      "claim": "Google positions the model for high-throughput execution and low-latency subagents.",
+      "availability": "general"
+    }
+  },
+  {
+    "modelId": "gemini-3.1-pro-preview",
+    "displayName": "Gemini 3.1 Pro Preview",
+    "vendor": "google",
+    "releaseDate": "2026-02-19",
+    "releaseDateSource": "https://aistudio.google.com/docs/changelog#02-19-2026",
+    "history": [
+      {
+        "validFrom": "2026-02-19T00:00:00Z",
+        "inputPerMTok": 2,
+        "cacheReadPerMTok": 0.2,
+        "outputPerMTok": 12,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 200001,
+            "inputPerMTok": 4,
+            "cacheReadPerMTok": 0.4,
+            "outputPerMTok": 18
+          }
+        ],
+        "currency": "USD",
+        "source": "[V] Google Standard pricing and February 19 API release.",
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/pricing#gemini-3.1-pro-preview",
+          "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview",
+          "https://aistudio.google.com/docs/changelog#02-19-2026"
+        ],
+        "verifiedOn": "2026-12-13",
+        "validFromBasis": "release-date-inference",
+        "note": "Google charges the whole request at the upper tier above 200,000 prompt tokens. Explicit cache storage costs $4.50 per million tokens per hour outside token-cost computation. The live table confirms rates but gives no historical effective date, so the start uses the API release day.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "note": "Public paid API preview with no announced shutdown date. Google lists the custom-tools variant on the same rate card. The benchmark row uses the base model.",
+    "releasePost": {
+      "title": "Gemini API changelog: Gemini 3.1 Pro Preview",
+      "url": "https://aistudio.google.com/docs/changelog#02-19-2026",
+      "date": "2026-02-19",
+      "approximate": false,
+      "claim": "Google releases Gemini 3.1 Pro Preview and a variant that better prioritizes custom tools.",
+      "availability": "general"
+    },
+    "aliases": [
+      "gemini-3.1-pro-preview-customtools"
+    ]
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "displayName": "GPT-6.3 Astra",
+    "vendor": "openai",
+    "releaseDate": "2026-12-11",
+    "releaseDateSource": "https://developers.openai.com/api/docs/changelog#dec-11",
+    "history": [
+      {
+        "validFrom": "2026-12-11T00:00:00Z",
+        "inputPerMTok": 8,
+        "cacheReadPerMTok": 0.4,
+        "cacheWritePerMTok": 10,
+        "cacheWriteTwelveHourPerMTok": 20,
+        "outputPerMTok": 40,
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 16,
+            "cacheReadPerMTok": 0.8,
+            "cacheWritePerMTok": 20,
+            "outputPerMTok": 60
+          }
+        ],
+        "currency": "USD",
+        "source": "[V] OpenAI Standard text-token pricing, model card and December 11 API changelog.",
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/pricing#text-tokens",
+          "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+          "https://developers.openai.com/api/docs/changelog#dec-11"
+        ],
+        "verifiedOn": "2026-12-15",
+        "validFromBasis": "provider-announced-date",
+        "note": "Above 272,000 input tokens, the long-context tariff applies to the whole request. Cache writes cost $10/$20 for the default 30-minute lifetime and $20/$40 for 12 hours (short/long context). Midnight UTC normalizes the launch date.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "note": "API context 1,050,000 tokens, with 922,000 maximum input and 128,000 maximum output. Fixed API efforts low, medium, high, xhigh and max; persistent reasoning is a separate Responses API mode. Codex default context is 272,000 tokens.",
+    "releasePost": {
+      "title": "OpenAI API changelog: GPT-6.3 Astra",
+      "url": "https://developers.openai.com/api/docs/changelog#dec-11",
+      "date": "2026-12-11",
+      "approximate": false,
+      "availability": "general",
+      "claim": "OpenAI added GPT-6.3 Astra to the Responses API and Chat Completions on December 11."
+    }
+  },
+  {
+    "modelId": "glm-5.4",
+    "displayName": "GLM-5.4",
+    "vendor": "zai",
+    "releaseDate": "2026-11-23",
+    "releaseDateSource": "https://z.ai/blog/glm-5.4",
+    "history": [
+      {
+        "validFrom": "2026-12-15T00:00:00Z",
+        "inputPerMTok": 1.4,
+        "cacheReadPerMTok": 0.26,
+        "cacheWriteSupported": false,
+        "outputPerMTok": 4.4,
+        "currency": "USD",
+        "source": "[V] Z.ai API pricing, model card and release announcement.",
+        "sourceUrls": [
+          "https://docs.z.ai/guides/overview/pricing#latest-models",
+          "https://docs.z.ai/guides/llm/glm-5.4",
+          "https://z.ai/blog/glm-5.4"
+        ],
+        "verifiedOn": "2026-12-15",
+        "validFromBasis": "first-observed-date",
+        "note": "Direct Z.ai API rates. Cached-input storage is listed as free for a limited time. The rate card provides no separate cache-write charge or dated start for these rates.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "releasePost": {
+      "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+      "url": "https://z.ai/blog/glm-5.4",
+      "date": "2026-11-23",
+      "approximate": false,
+      "availability": "general",
+      "claim": "Z.ai introduced GLM-5.4 with 1M context and 128K maximum output."
+    }
+  },
+  {
+    "modelId": "mimo-v2.6-pro",
+    "displayName": "MiMo-V2.6-Pro",
+    "vendor": "xiaomi",
+    "releaseDate": "2026-09-22",
+    "releaseDateSource": "https://mimo.mi.com/docs/en-US/updates/model",
+    "history": [
+      {
+        "validFrom": "2026-12-15T00:00:00Z",
+        "inputPerMTok": 0.435,
+        "cacheReadPerMTok": 0.0036,
+        "cacheWritePerMTok": 0,
+        "outputPerMTok": 0.87,
+        "currency": "USD",
+        "source": "[V] Xiaomi MiMo overseas real-time API pricing and model release log.",
+        "sourceUrls": [
+          "https://mimo.mi.com/docs/price/pay-as-you-go",
+          "https://mimo.mi.com/docs/en-US/updates/model"
+        ],
+        "verifiedOn": "2026-12-15",
+        "validFromBasis": "first-observed-date",
+        "note": "Overseas real-time API rates. Cache writes are free for a limited time. The rate card gives a November 18 page update but no separate effective date or end date for these rates.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "releasePost": {
+      "title": "MiMo-V2.6 Series Release",
+      "url": "https://mimo.mi.com/docs/en-US/updates/model",
+      "date": "2026-09-22",
+      "approximate": false,
+      "availability": "general",
+      "claim": "Xiaomi released the MiMo-V2.6 series on September 22."
+    }
+  },
+  {
+    "modelId": "mimo-v2.6-flash",
+    "displayName": "MiMo-V2.6-Flash",
+    "vendor": "xiaomi",
+    "releaseDate": "2026-09-22",
+    "releaseDateSource": "https://mimo.mi.com/docs/en-US/updates/model",
+    "history": [
+      {
+        "validFrom": "2026-12-15T00:00:00Z",
+        "inputPerMTok": 0.14,
+        "cacheReadPerMTok": 0.0028,
+        "cacheWritePerMTok": 0,
+        "outputPerMTok": 0.28,
+        "currency": "USD",
+        "source": "[V] Xiaomi MiMo overseas real-time API pricing and model release log.",
+        "sourceUrls": [
+          "https://mimo.mi.com/docs/price/pay-as-you-go",
+          "https://mimo.mi.com/docs/en-US/updates/model"
+        ],
+        "verifiedOn": "2026-12-15",
+        "validFromBasis": "first-observed-date",
+        "note": "Overseas real-time API rates. Cache writes are free for a limited time. The rate card gives a November 18 page update but no separate effective date or end date for these rates.",
+        "unconfirmed": false
+      }
+    ],
+    "availability": "general",
+    "lifecycleStatus": "current",
+    "releasePost": {
+      "title": "MiMo-V2.6 Series Release",
+      "url": "https://mimo.mi.com/docs/en-US/updates/model",
+      "date": "2026-09-22",
+      "approximate": false,
+      "availability": "general",
+      "claim": "Xiaomi released the MiMo-V2.6 series on September 22."
+    }
   }
 ]

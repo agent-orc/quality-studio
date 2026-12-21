@@ -277,11 +277,11 @@ public sealed partial class ApiSmokeTests : IAsyncLifetime
         Assert.Contains("unsupported", detail, StringComparison.Ordinal);
     }
 
-    // One file of code review scores into the terra-medium band; claude takes the policy's
-    // provider fallback declared for that route.
+    // One file of code review scores into the sol-medium band; claude takes the policy's
+    // claude-code task default for a feature, Opus 5.6 at medium (test evidence: Claude Code 2.1.354).
     [Theory]
-    [InlineData("codex", "gpt-5.6-terra", "medium")]
-    [InlineData("claude", "claude-sonnet-5", "high")]
+    [InlineData("codex", "gpt-6.2-sol", "medium")]
+    [InlineData("claude", "claude-opus-5-6", "medium")]
     public async Task Review_preflight_without_a_model_resolves_the_policy_default_and_says_so(
         string cliType, string expectedModel, string? expectedThinkingLevel)
     {
@@ -314,13 +314,13 @@ public sealed partial class ApiSmokeTests : IAsyncLifetime
             path = "Sample.cs",
             kind = "code",
             cliType = "codex",
-            model = "gpt-5.6-sol",
+            model = "gpt-6.2-sol",
             thinkingLevel = "medium",
         }, TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.OK, estimate.StatusCode);
         var preflight = await estimate.Content.ReadFromJsonAsync<JsonElement>(TestContext.Current.CancellationToken);
-        Assert.Equal("gpt-5.6-sol", preflight.GetProperty("model").GetString());
+        Assert.Equal("gpt-6.2-sol", preflight.GetProperty("model").GetString());
         Assert.Equal("explicit", preflight.GetProperty("modelSource").GetString());
     }
 
@@ -333,14 +333,14 @@ public sealed partial class ApiSmokeTests : IAsyncLifetime
             path = "Sample.cs",
             kind = "security",
             cliType = "codex",
-            model = "gpt-5.6-luna",
+            model = "gpt-6-luna",
             thinkingLevel = "medium",
         }, TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.OK, estimate.StatusCode);
         var preflight = await estimate.Content.ReadFromJsonAsync<JsonElement>(TestContext.Current.CancellationToken);
         Assert.True(preflight.GetProperty("overrideBelowFloor").GetBoolean());
-        Assert.Equal("gpt-6-sol", preflight.GetProperty("recommendation").GetProperty("recommendedModel").GetString());
+        Assert.Equal("gpt-6.2-sol", preflight.GetProperty("recommendation").GetProperty("recommendedModel").GetString());
         Assert.Equal("xhigh", preflight.GetProperty("recommendation").GetProperty("recommendedThinkingLevel").GetString());
         Assert.Equal("sol-xhigh", preflight.GetProperty("recommendation").GetProperty("correctnessFloor").GetString());
         Assert.Equal("model-routing-policy", preflight.GetProperty("recommendation").GetProperty("selectionSource").GetString());
@@ -351,7 +351,7 @@ public sealed partial class ApiSmokeTests : IAsyncLifetime
             path = "Sample.cs",
             kind = "security",
             cliType = "codex",
-            model = "gpt-5.6-luna",
+            model = "gpt-6-luna",
             thinkingLevel = "medium",
         }, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.BadRequest, rejected.StatusCode);
@@ -361,7 +361,7 @@ public sealed partial class ApiSmokeTests : IAsyncLifetime
             path = "Sample.cs",
             kind = "security",
             cliType = "codex",
-            model = "gpt-5.6-luna",
+            model = "gpt-6-luna",
             thinkingLevel = "medium",
             confirmBelowFloor = true,
         }, TestContext.Current.CancellationToken);
@@ -1132,29 +1132,31 @@ public sealed partial class ApiSmokeTests : IAsyncLifetime
 
         response.EnsureSuccessStatusCode();
         var json = await response.Content.ReadFromJsonAsync<JsonElement>(TestContext.Current.CancellationToken);
-        Assert.Equal("2026-11-01", json.GetProperty("policyVersion").GetString());
-        Assert.Equal("c8de755d31c806960ab81bc77ba19f9842c1c522", json.GetProperty("sourceCommit").GetString());
+        Assert.Equal("2026-12-21", json.GetProperty("policyVersion").GetString());
+        Assert.Equal("769cfe2374005f5424e0ad18d090615d149f5ad1", json.GetProperty("sourceCommit").GetString());
         var models = json.GetProperty("models").EnumerateArray().ToArray();
-        Assert.Equal(38, models.Length);
+        Assert.Equal(51, models.Length);
         Assert.All(models.Where(model => model.GetProperty("availableForNewRuns").GetBoolean()),
             model => Assert.True(model.GetProperty("priceAvailable").GetBoolean()));
         var carbon = Assert.Single(models, model => model.GetProperty("modelId").GetString() == "gemini-4-carbon");
         Assert.Equal("restricted", carbon.GetProperty("routingStatus").GetString());
-        Assert.False(carbon.GetProperty("priceAvailable").GetBoolean());
+        Assert.True(carbon.GetProperty("priceAvailable").GetBoolean());
         Assert.False(carbon.GetProperty("availableForNewRuns").GetBoolean());
         foreach (var (id, cli) in new[] { ("claude-fable-5-1", "claude"), ("claude-haiku-5-5", "claude"),
-            ("gpt-6.1-terra", "codex"), ("gpt-6.1-sol", "codex") })
+            ("claude-opus-5-6", "claude"), ("claude-sonnet-5-6", "claude"), ("claude-opus-5-5", "claude"),
+            ("claude-sonnet-5-5", "claude"), ("gpt-6.1-terra", "codex"), ("gpt-6.1-sol", "codex") })
         {
             var supported = Assert.Single(models, model => model.GetProperty("modelId").GetString() == id);
             Assert.Equal(cli, supported.GetProperty("cliType").GetString());
             Assert.Equal("selectable", supported.GetProperty("routingStatus").GetString());
             Assert.True(supported.GetProperty("availableForNewRuns").GetBoolean());
+            Assert.True(supported.GetProperty("priceAvailable").GetBoolean());
             Assert.True(supported.GetProperty("provisional").GetBoolean());
             Assert.Equal("provisional", supported.GetProperty("evidenceStatus").GetString());
             Assert.Equal(new[] { "low", "medium", "high", "xhigh", "max" },
                 supported.GetProperty("supportedThinkingLevels").EnumerateArray().Select(level => level.GetString()));
         }
-        var sol = Assert.Single(models, model => model.GetProperty("modelId").GetString() == "gpt-5.6-sol");
+        var sol = Assert.Single(models, model => model.GetProperty("modelId").GetString() == "gpt-6.2-sol");
         Assert.Equal("frontier", sol.GetProperty("capabilityTier").GetString());
         Assert.True(sol.GetProperty("availableForNewRuns").GetBoolean());
         var retired = Assert.Single(models, model => model.GetProperty("modelId").GetString() == "claude-opus-4-1");

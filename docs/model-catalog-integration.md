@@ -4,14 +4,12 @@ Quality Studio treats Token Economy's model-routing policy and price catalog as 
 authority for review model identity, capability, thinking levels, and routing status.
 The review UI does not maintain a second hand-written model list.
 
-The embedded snapshot is Token Economy **v0.3.9**, tagged commit
-`c8de755d31c806960ab81bc77ba19f9842c1c522`, with policy and evidence date
-**2026-11-01**. QS-136 already advanced this checkout beyond QS-121's requested
-v0.3.7 (`61f2fa3eda6bf15e98ac02ab54ff9d95bbe2ae36`, policy date 2026-10-04).
-QS-121 retains v0.3.9 so later model additions, dated tariffs, prompt-size tiers,
-and the Sonnet 5.5 cache-read correction remain available. Synchronization and
-upstream integrity checks use the clean v0.3.9 checkout; all catalogue hashes
-already match that tag, so no catalogue content or manifest hash changes are needed.
+The embedded snapshot is Token Economy `main` at commit
+`769cfe2374005f5424e0ad18d090615d149f5ad1`, with policy date **2026-12-21** (QS-152).
+It carries TE-124's Claude Opus 5.6 and Sonnet 5.6 and TE-102's `gpt-6.2-sol` route
+ladder. The previous snapshot was the tagged v0.3.9 release
+(`c8de755d31c806960ab81bc77ba19f9842c1c522`, policy 2026-11-01); no released tag or
+package contains the 5.6 models yet, so this snapshot is taken from `main`.
 
 ## Integration decision
 
@@ -28,6 +26,8 @@ the defined snapshot path:
   `backend/AgentOrchestrator.CodeQuality/catalogues/` are exact Token Economy files;
 - `token-economy-model-catalog.snapshot.json` records the upstream repository, commit,
   policy version, and SHA-256 for both files;
+- every routing row needs a price row; a price row without a routing row is valid, because
+  Token Economy also prices models that no CLI routes (GLM, MiMo);
 - `ReviewModelCatalog` reads only these embedded files and joins routing facts with price
   availability for the API; and
 - `npm run catalog:check` verifies snapshot hashes and the routing/price identity join in
@@ -56,8 +56,8 @@ asynchronously during startup, with bounded probes and no synchronous wait on ta
 `codex debug models` must list each Codex model with `visibility: list` before it is
 offered; this rule applies to all Codex policy rows without a separate model-id list.
 Policy rows with a `minimumCliVersion` also require an installed version at least that
-high. In this snapshot GPT-6.1 Sol requires Codex 0.166.0 and Claude Sonnet 5.5 requires
-Claude Code 2.1.284. Missing, failed, or malformed
+high. In this snapshot GPT-6.1 Sol requires Codex 0.166.0, Claude Sonnet 5.5 requires
+Claude Code 2.1.284, and Claude Opus 5.6 and Sonnet 5.6 require Claude Code 2.1.354. Missing, failed, or malformed
 probes do not establish support. Probe failures, including permission and timeout errors,
 supply no evidence for that probe; caller cancellation still propagates. A blocked model
 stays visible and priced in diagnostics,
@@ -68,15 +68,15 @@ view for both the picker and run validation.
 
 API smoke and run-store tests share `ReviewModelTestServices.UseSupportedReviewModels`
 and inject fixed CLI support evidence (Codex
-0.166.0 with the catalog's Codex models listed, Claude Code 2.1.305). This keeps
+0.166.0 with the catalog's Codex models listed, Claude Code 2.1.354). This keeps
 cost-cap tests, including Haiku 5.5's ambiguous prompt-size upper bound, independent
 of the test host's installed CLIs. Catalog and API smoke tests exercise CLI gating
 separately, including rejected versions and missing model listings.
 
-The September 29 ladder refresh remains in effect: GPT-6 Sol and GPT-5.6 Sol/Terra
-support low through max plus ultra; GPT-6 Luna and GPT-5.6 Luna support low through max.
-These models reject minimal. v0.3.7 advertised minimal through xhigh for GPT-6.1 Sol;
-the retained v0.3.9 policy supersedes that observation with low through max.
+Thinking ladders come from the policy rows: GPT-6.2 Sol supports low through max, GPT-6 Sol
+supports low through max plus ultra, and GPT-6 Luna supports low through max. These models
+reject minimal. Since TE-102 every core-task route runs on GPT-6.2 Sol, and GPT-5.6 Luna,
+Terra and Sol are `unsupported` for new runs while staying visible and priced.
 
 A compatible unknown id remains accepted (`gpt-*` for Codex, `claude-*` for Claude,
 `gemini-*` for Gemini/Antigravity) so a newly released model is not blocked before the
@@ -85,10 +85,12 @@ models are never reclassified as custom ids.
 
 ## Usage pricing
 
-`ReviewPriceCatalog.Default` contains GPT-6.1 Sol from 2026-09-29 and Claude Sonnet
-5.5 from 2026-09-28, independently of local CLI availability. Both currently have
-short-context rates of $2 input, $0.10 cache read, $2.50 cache write, and $10 output
-per million tokens. Sonnet's $0.10 cache-read rate includes the later upstream
+`ReviewPriceCatalog.Default` contains GPT-6.1 Sol from 2026-09-29, Claude Sonnet
+5.5 from 2026-09-28 and Claude Sonnet 5.6 from 2026-12-21, independently of local CLI
+availability. All three currently have short-context rates of $2 input, $0.10 cache read,
+$2.50 cache write, and $10 output per million tokens. Claude Opus 5.6 is priced from
+2026-12-21 at the Opus 5.5 rates: $4 input, $0.20 cache read, $5 cache write, and $20
+output (one-hour cache writes: $4 for Sonnet 5.6, $8 for Opus 5.6). Sonnet's $0.10 cache-read rate includes the later upstream
 correction to the v0.3.7 snapshot's $0.20 transcription.
 
 Ledger queries resolve each entry against its operation date using the synchronized
@@ -105,8 +107,13 @@ thinking override; the API then resolves the routing policy's route for the CLI
 (`ReviewModelCatalog.ResolveDefault`) and passes that model and thinking level to the
 CLI explicitly, so the run manifest, the run response, the sidecar, and the usage ledger
 name the model that actually served the run, tagged `modelSource: policy-default`. For
-Codex this is the recommendation itself; for Claude it is the policy's provider fallback
-for the recommended route, or the strongest fallback-eligible Claude model when the policy
+Codex this is the recommendation itself. For Claude it is the policy's `cliTaskDefaults`
+entry for `claude-code`: the `feature` entry (Claude Opus 5.6 / `medium`) for an ordinary
+review, and the set's `hardTaskType` entry (`large`, Claude Opus 5.6 / `high`) when the
+recommendation lands on the set's `hardScoreRouteId` (`sol-xhigh`, which every security
+review reaches). When the local Claude Code cannot run that model (older than 2.1.354) or
+the policy names no task default, Claude falls back to the policy's provider fallback for
+the recommended route, or the strongest fallback-eligible Claude model when the policy
 withholds every fallback from that route (the recommendation still names the floor it
 does not reach). Codex policy defaults pass the same local CLI checks as explicit
 selections. A blocked recommendation (missing listing or insufficient CLI version)
@@ -131,7 +138,7 @@ using a ladder read from the synchronized policy, not from a model list in C#:
   lightest one.
 
 `forRouteIds` is an allow-list, and that is what keeps an equivalent-provider fallback
-honest: `claude-sonnet-5` is declared only for `terra-medium` and `sol-medium`, so it
+honest: `claude-sonnet-5` is declared only for `sol-medium` and `sol-high`, so it
 satisfies the broad-contract floor and never the correctness-critical one, at any thinking
 level. `notForRouteIds` is redundant against the current policy — the two lists do not
 overlap — and is applied only so a future policy that contradicts itself resolves in the

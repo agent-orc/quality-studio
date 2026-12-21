@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "upstreamRepository": "agent-orc/token-economy",
-  "upstreamCommit": "c8de755d31c806960ab81bc77ba19f9842c1c522",
-  "policyVersion": "2026-11-01",
+  "upstreamCommit": "769cfe2374005f5424e0ad18d090615d149f5ad1",
+  "policyVersion": "2026-12-21",
   "files": {
-    "model-routing-policy.json": "0d1392af95ac92da7fb16469090c79d14fc5850cc31ff7ef6c86724fff3fab4d",
-    "model-prices.json": "aff0f1181a7845879b1f67ea1f9ca28ef1ed366ccced9abddf0ac6f90d05cba5"
+    "model-routing-policy.json": "5ea464bb40365063f9e8cc8fc5ed87c726a19728c61b150ca8f83e132f7f489e",
+    "model-prices.json": "fd289ed15089a26e7564be6d336d60d02802997d0be8e3e543cb28fe0d63c123"
   }
 }

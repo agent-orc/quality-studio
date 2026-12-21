@@ -4,6 +4,22 @@ Product-level history. The rule library keeps its own in [`rules/CHANGELOG.md`](
 
 ## Unreleased
 
+### Changed — Claude Opus 5.6 and Sonnet 5.6 in the review catalog; Opus 5.6 is the Claude default (QS-152)
+
+- Synchronized the Token Economy routing and price files from `main` (commit `769cfe2`, policy
+  `2026-12-21`), which carry TE-124. `claude-opus-5-6` ($4 input / $0.20 cache read / $5 cache
+  write / $20 output per million tokens) and `claude-sonnet-5-6` ($2 / $0.10 / $2.50 / $10) are
+  priced from 2026-12-21 and selectable with Claude Code 2.1.354 or later. Opus 5.5 and Sonnet 5.5
+  stay selectable.
+- A Claude review without a model now runs the policy's `cliTaskDefaults` entry for `claude-code`:
+  Opus 5.6 at `medium`, or at `high` when the recommendation lands on `sol-xhigh`. A Claude Code
+  older than 2.1.354 keeps the earlier policy default, the Sonnet 5 `high` provider fallback.
+- The same sync brings TE-102's routes: the score bands are now `sol-low`, `sol-medium`,
+  `sol-high` and `sol-xhigh`, all on `gpt-6.2-sol`, and GPT-5.6 Luna, Terra and Sol and GPT-5.4
+  mini are `unsupported` for new runs. The Codex default is `gpt-6.2-sol`.
+- `catalog:check` accepts price rows without a routing row (Token Economy prices GLM and MiMo,
+  which no CLI routes); every routing row still needs a price row.
+
 ### Changed — review catalog synced to Token Economy 0.3.9 (QS-136)
 
 - Synchronized the released `v0.3.9` routing and price files (commit `c8de755`, policy
