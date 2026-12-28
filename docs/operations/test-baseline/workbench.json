@@ -60,5 +60,14 @@
     "updatedAt": "2026-09-12T21:00:00Z",
     "summary": "Wave 2 (QS-89) enforces named, non-empty test lanes with a portable versus tool-bound versus machine-bound versus external-live split, centralizes real Git and Node process fixtures, and adds the scoped fast pre-review target documented in keep-green.md."
   },
-  "editedBy": "Operator, recorded by AGT-2621"
+  "editedBy": "Operator, recorded by AGT-2621",
+  "tags": [
+    "gates-and-review",
+    "dossiers-and-documentation",
+    "testing",
+    "decision",
+    "evidence",
+    "reliability"
+  ],
+  "taggingStatus": "tagged"
 }
