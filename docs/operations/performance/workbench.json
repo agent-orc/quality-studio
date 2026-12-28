@@ -13,5 +13,13 @@
     "QS-78",
     "QS-82"
   ],
-  "key": "QS-W29"
+  "key": "QS-W29",
+  "tags": [
+    "performance",
+    "evidence",
+    "delivery-chain",
+    "gates-and-review",
+    "dossiers-and-documentation"
+  ],
+  "taggingStatus": "tagged"
 }
