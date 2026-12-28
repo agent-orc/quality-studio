@@ -57,5 +57,14 @@
       "promptMarkdown": "Implement slice 11 (target project: **Agent Studio**) from the site-security-scans Dossier. Quality Studio slices 2 and 4 and Agent Studio slice 3 must exist.\n\nSource: Quality Studio repository, docs/site-security-scans/index.html. Use its working decisions unless it records another operator decision, and record which option you implemented.\n\n**Sensitivity rule:** never copy site finding titles, paths or payloads into Agent Studio cards, logs, commits or card results. Agent Studio holds a redacted summary and a Quality Studio link only.\n\n**Build**\n- Cards: create a bug card through \u0060TaskMutationService.CreateJob\u0060 for each new critical or high site finding. The slug id is derived from the Quality Studio fingerprint so the card is idempotent, and the redacted title and Quality Studio link follow the pattern of \u0060HealthAlerts\u0060. Suppress the certificate-expiry card while an environment-health TLS warning is active for the same environment.\n- Gate: accept a site-security verdict keyed by project, environment and commit (modelled on the release-suite verdict and \u0060PUT /api/runner/release-suite-verdicts\u0060), and evaluate it in \u0060ReleaseCandidateGate\u0060 with a policy mode: \u0060advisory\u0060 (default), \u0060stage1\u0060 (block on a conclusive critical L0 finding on the staging scan of the same commit), or \u0060stage2\u0060 (also block on judged critical findings). An override needs a reason and an expiry and is audited.\n- A post-deploy production scan creates cards only and never triggers a rollback.\n\n**Acceptance criteria**\n1. In \u0060advisory\u0060 mode a critical verdict shows in the deploy-run drawer and blocks nothing. In \u0060stage1\u0060 mode the same verdict blocks promotion, and an override with an expiry releases it.\n2. A repeated summary creates no duplicate card, and no card text contains a URL path or payload.\n3. An unavailable or incomplete scan is shown as unknown, neither pass nor block, and is listed in the gate result.\n4. Light and dark screenshots of the gate result in the drawer use fake data."
     }
   ],
-  "key": "QS-W33"
+  "key": "QS-W33",
+  "tags": [
+    "security",
+    "decision",
+    "architecture",
+    "guideline",
+    "operations",
+    "evidence"
+  ],
+  "taggingStatus": "tagged"
 }
