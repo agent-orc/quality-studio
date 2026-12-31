@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { fakeAsync, flushMicrotasks, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
@@ -398,6 +398,93 @@ describe('QualityApi', () => {
     expect(api.preview()).toBeFalse();
     expect(api.connectionError()).toBe('Repository root is not readable.');
   });
+
+  it('keeps a paused review paused when an earlier running poll arrives late', async () => {
+    api.reviewRuns.set([{ id: 'run-1', state: 'running' } as ReviewRun]);
+    const poll = api.loadReviewRuns();
+    const pending = http.expectOne('/api/repos/default/review/runs');
+    const pause = api.pauseReview('run-1');
+    http.expectOne('/api/repos/default/review/runs/run-1/pause').flush({ id: 'run-1', state: 'paused' });
+    await pause;
+    pending.flush({ runs: [{ id: 'run-1', state: 'running' }] });
+    await poll;
+
+    expect(api.reviewRuns()[0].state).toBe('paused');
+  });
+
+  it('discards late review starts and poll failures from the previous repository', async () => {
+    api.reviewRuns.set([{ id: 'old', state: 'running' } as ReviewRun]);
+    const start = api.startReview({ path: 'src/A.cs', kind: 'code' });
+    const queued = http.expectOne('/api/repos/default/review');
+    const poll = api.loadReviewRuns();
+    const pending = http.expectOne('/api/repos/default/review/runs');
+    api.reviewError.set('Previous project error');
+    api.selectedRepositoryId.set('other');
+    expect(api.reviewRuns()).toEqual([]);
+    expect(api.reviewError()).toBe('');
+    const current = [{ id: 'other-run', state: 'done' } as ReviewRun];
+    api.reviewRuns.set(current);
+
+    queued.flush({ id: 'old-run', state: 'queued' });
+    expect((await start).id).toBe('old-run');
+    pending.error(new ProgressEvent('error'));
+    await poll;
+    expect(api.reviewRuns()).toEqual(current);
+    expect(api.reviewError()).toBe('');
+  });
+
+  it('publishes the new scan counts even when the risk report fails', async () => {
+    const loading = api.loadTree();
+    http.expectOne('/api/repos/default/tree/v2?limit=500&view=files').flush({ schemaVersion: 2, nextCursor: null, nodes: [] });
+    http.expectOne('/api/repos/default/scan').flush({ ...api.scan(), staleCount: 17 });
+    http.expectOne('/api/repos/default/inputs').flush({ kinds: {} });
+    http.expectOne('/api/repos/default/guidelines').flush({ guidelines: [], catalogue: [], traces: [] });
+    http.expectOne('/api/repos/default/risk?days=90').flush(null, { status: 500, statusText: 'Unavailable' });
+    http.expectOne('/api/repos/default/findings/suppressions').flush({ schemaVersion: 1, revision: 0, rules: [] });
+    await loading;
+
+    expect(api.scan().staleCount).toBe(17);
+    api.selectedRepositoryId.set('other');
+    expect(api.scan().staleCount).toBe(0);
+  });
+
+  it('keeps the newly opened file when a failed review finishes refreshing the tree', fakeAsync(() => {
+    api.reviewRuns.set([{ id: 'run-1', state: 'running' } as ReviewRun]);
+    void api.loadFile('A.cs');
+    http.expectOne('/api/repos/default/file?path=A.cs').flush({ path: 'A.cs' });
+    flushMicrotasks();
+
+    void api.loadReviewRuns();
+    http.expectOne('/api/repos/default/review/runs').flush({ runs: [{ id: 'run-1', state: 'failed' }] });
+    flushMicrotasks();
+    const tree = http.expectOne('/api/repos/default/tree/v2?limit=500&view=files');
+    http.expectOne('/api/repos/default/scan').flush({ files: [] });
+    http.expectOne('/api/repos/default/inputs').flush({ kinds: {} });
+    http.expectOne('/api/repos/default/guidelines').flush({ guidelines: [], catalogue: [], traces: [] });
+    http.expectOne('/api/repos/default/risk?days=90').flush({ rows: [], matrix: [] });
+    http.expectOne('/api/repos/default/findings/suppressions').flush({ schemaVersion: 1, revision: 0, rules: [] });
+    flushMicrotasks();
+    http.expectOne('/api/repos/default/handover').flush({ targetConfigured: false, dryRun: true });
+
+    api.clearFile();
+    void api.loadFile('B.cs');
+    http.expectOne('/api/repos/default/file?path=B.cs').flush({ path: 'B.cs' });
+    flushMicrotasks();
+    tree.flush({ schemaVersion: 2, nextCursor: null, nodes: [] });
+    flushMicrotasks();
+    http.expectOne('/api/repos/default/project').flush({});
+    http.expectOne('/api/repos/default/analyzers/counts').flush({ files: {} });
+    const reloads = http.match(req => req.url.endsWith('/file'));
+    expect(reloads.length).toBe(0);
+    for (const reload of reloads) reload.flush({ path: reload.request.params.get('path') });
+    flushMicrotasks();
+    http.expectOne('/api/repos/default/usage').flush({});
+    http.expectOne('/api/quotas').flush({ providers: [] });
+    flushMicrotasks();
+
+    expect(api.reviewRuns()[0].state).toBe('failed');
+    expect(api.file()?.path).toBe('B.cs');
+  }));
 
   it('keeps polling review runs while the connection is down and resumes when it returns', async () => {
     api.connectionState.set('preview');

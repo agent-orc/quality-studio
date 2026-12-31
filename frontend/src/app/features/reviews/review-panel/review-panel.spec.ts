@@ -102,6 +102,26 @@ describe('ReviewPanel session flow', () => {
     fixture.detectChanges();
   });
 
+  it('matches rendered counts for empty, single and large filtered queues', () => {
+    const check = (findings: ReviewFinding[], count: number) => {
+      file.update(value => ({ ...value, metaDocuments: [{ ...meta, findings }] }));
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.findings-heading small').textContent).toContain(count + ' visible');
+      expect(fixture.nativeElement.querySelectorAll('.finding-card').length).toBe(count);
+      expect(fixture.nativeElement.textContent.includes('No findings match these filters.')).toBe(count === 0);
+    };
+    check([], 0);
+    check([openFinding], 1);
+    const findings = Array.from({ length: 2000 }, (_, index) => ({
+      ...(index % 2 ? acceptedFinding : openFinding), id: String(index), fingerprint: String(index),
+    }));
+    check(findings, 2000);
+    component.severityFilter.set('medium');
+    check(findings, 1000);
+    component.findingFilter.set('open');
+    check(findings, 0);
+  });
+
   it('derives visible counts from the filtered queue', () => {
     expect(component.visibleFindings().map(finding => finding.id)).toEqual(['high-open', 'medium-accepted']);
     expect(fixture.nativeElement.querySelector('.findings-heading small').textContent).toContain('2 visible');

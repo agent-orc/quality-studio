@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { DestroyRef, Injectable, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, inject, linkedSignal, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { ApiContext } from './api-context';
@@ -31,8 +31,8 @@ export class ReviewRunsApi {
   private readonly http = inject(HttpClient);
   private readonly context = inject(ApiContext);
 
-  readonly runs = signal<ReviewRun[]>([]);
-  readonly reviewError = signal('');
+  readonly runs = linkedSignal({ source: this.context.selectedRepositoryId, computation: (): ReviewRun[] => [] });
+  readonly reviewError = linkedSignal({ source: this.context.selectedRepositoryId, computation: () => '' });
   readonly modelCatalog = signal<ReviewModelCatalog>({
     schemaVersion: 1, policyVersion: '', evidenceAsOfDate: '',
     sourceRepository: 'agent-orc/token-economy', sourceCommit: '', thinkingLevels: [], models: [],
@@ -55,25 +55,28 @@ export class ReviewRunsApi {
   }
 
   async start(request: StartReviewRequest): Promise<ReviewRun> {
+    const repositoryId = this.context.selectedRepositoryId();
     this.reviewError.set('');
     try {
       const run = await firstValueFrom(this.http.post<ReviewRun>(`${this.context.repositoryApiBase()}/review`, request));
+      if (repositoryId !== this.context.selectedRepositoryId()) return run;
       this.runs.update(runs => [run, ...runs.filter(candidate => candidate.id !== run.id)]);
       this.schedulePoll();
       console.info(JSON.stringify({ event: 'qs.review.queued', runId: run.id, path: run.path, kind: run.kind, fileCount: run.totalFiles }));
       return run;
     } catch (error) {
-      this.reviewError.set(this.context.errorMessage(error));
+      this.reportReviewError(repositoryId, error);
       throw error;
     }
   }
 
   async estimate(request: StartReviewRequest): Promise<ReviewPreflight> {
+    const repositoryId = this.context.selectedRepositoryId();
     this.reviewError.set('');
     try {
       return await firstValueFrom(this.http.post<ReviewPreflight>(`${this.context.repositoryApiBase()}/review/estimate`, request));
     } catch (error) {
-      this.reviewError.set(this.context.errorMessage(error));
+      this.reportReviewError(repositoryId, error);
       throw error;
     }
   }
@@ -98,18 +101,26 @@ export class ReviewRunsApi {
   async load(repositoryId = this.context.selectedRepositoryId()): Promise<void> {
     if (repositoryId !== this.context.selectedRepositoryId()) return;
     try {
-      const before = new Map(this.runs().map(run => [run.id, run.state]));
+      const snapshot = this.runs();
       const result = await firstValueFrom(this.http.get<{ runs: ReviewRun[] }>(`${this.context.repositoryApiBase(repositoryId)}/review/runs`));
       if (repositoryId !== this.context.selectedRepositoryId()) return;
+      // A newer poll or a confirmed control action already replaced this snapshot.
+      if (snapshot !== this.runs()) {
+        if (this.anyActive()) this.schedulePoll();
+        return;
+      }
+      const before = new Map(snapshot.map(run => [run.id, run.state]));
       this.runs.set(result.runs);
       const settled = result.runs.some(run =>
         TERMINAL_STATES.includes(run.state) && ACTIVE_STATES.includes(before.get(run.id) ?? ''));
       if (settled) {
         await this.onRunsSettled?.();
+        if (repositoryId !== this.context.selectedRepositoryId()) return;
         await Promise.all([this.loadUsage(), this.loadQuotas()]);
       }
       if (this.anyActive()) this.schedulePoll();
     } catch (error) {
+      if (repositoryId !== this.context.selectedRepositoryId()) return;
       this.reviewError.set(this.context.errorMessage(error));
       // A failed poll used to end the poll loop for the session. Keep watching instead: unfinished
       // runs stay polled, and an unreachable API is retried until it answers again.
@@ -119,32 +130,40 @@ export class ReviewRunsApi {
   }
 
   async cancel(id: string): Promise<void> {
+    const repositoryId = this.context.selectedRepositoryId();
     try {
       const run = await firstValueFrom(this.http.delete<ReviewRun>(`${this.context.repositoryApiBase()}/review/runs/${encodeURIComponent(id)}`));
+      if (repositoryId !== this.context.selectedRepositoryId()) return;
       this.replace(run);
       await this.onRunsSettled?.();
       this.schedulePoll();
     } catch (error) {
-      this.reviewError.set(this.context.errorMessage(error));
+      this.reportReviewError(repositoryId, error);
     }
   }
 
   async pause(id: string): Promise<void> {
+    const repositoryId = this.context.selectedRepositoryId();
     try {
-      this.replace(await firstValueFrom(this.http.post<ReviewRun>(
-        `${this.context.repositoryApiBase()}/review/runs/${encodeURIComponent(id)}/pause`, {})));
+      const run = await firstValueFrom(this.http.post<ReviewRun>(
+        `${this.context.repositoryApiBase()}/review/runs/${encodeURIComponent(id)}/pause`, {}));
+      if (repositoryId !== this.context.selectedRepositoryId()) return;
+      this.replace(run);
     } catch (error) {
-      this.reviewError.set(this.context.errorMessage(error));
+      this.reportReviewError(repositoryId, error);
     }
   }
 
   async resume(id: string, cap: { tokenCap?: number | null; costCap?: number | null } = {}): Promise<void> {
+    const repositoryId = this.context.selectedRepositoryId();
     try {
-      this.replace(await firstValueFrom(this.http.post<ReviewRun>(
-        `${this.context.repositoryApiBase()}/review/runs/${encodeURIComponent(id)}/resume`, cap)));
+      const run = await firstValueFrom(this.http.post<ReviewRun>(
+        `${this.context.repositoryApiBase()}/review/runs/${encodeURIComponent(id)}/resume`, cap));
+      if (repositoryId !== this.context.selectedRepositoryId()) return;
+      this.replace(run);
       this.schedulePoll();
     } catch (error) {
-      this.reviewError.set(this.context.errorMessage(error));
+      this.reportReviewError(repositoryId, error);
     }
   }
 
@@ -232,6 +251,10 @@ export class ReviewRunsApi {
       this.quotas.set({ at: new Date().toISOString(), ttlSeconds: 0, providers: [] });
       console.warn(JSON.stringify({ event: 'qs.quotas.unavailable', reason: this.context.errorMessage(error) }));
     }
+  }
+
+  private reportReviewError(repositoryId: string, error: unknown): void {
+    if (repositoryId === this.context.selectedRepositoryId()) this.reviewError.set(this.context.errorMessage(error));
   }
 
   private anyActive(): boolean {
