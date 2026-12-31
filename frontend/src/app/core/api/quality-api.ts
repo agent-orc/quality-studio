@@ -134,6 +134,7 @@ export class QualityApi {
   private readonly treeSnapshots = new Map<string, [TreeNode[], string | null]>();
   private readonly projectSnapshots = new Map<string, [ProjectDashboard, string | null]>();
   private repositorySelectionSequence = 0;
+  private scanSequence = 0;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private reconnectRequest: Promise<void> | null = null;
   private destroyed = false;
@@ -508,6 +509,7 @@ export class QualityApi {
 
   private async loadRepositoryDetails(repositoryId: string): Promise<void> {
     const base = this.context.repositoryApiBase(repositoryId);
+    const scanSequence = repositoryId === this.selectedRepositoryId() ? ++this.scanSequence : null;
     try {
       const [inputs, guidelines, risk, suppressions] = await Promise.all([
         firstValueFrom(this.http.get<{ kinds: Record<ReviewKind, ResolvedInputs> }>(`${base}/inputs`)),
@@ -516,7 +518,7 @@ export class QualityApi {
         firstValueFrom(this.http.get<FindingSuppressionsResponse>(`${base}/findings/suppressions`)),
         // The scan grid can update even if a sibling request rejects the group.
         firstValueFrom(this.http.get<ScanReport>(`${base}/scan`)).then(scan => {
-          if (repositoryId === this.selectedRepositoryId()) this.scan.set(scan);
+          if (scanSequence === this.scanSequence && repositoryId === this.selectedRepositoryId()) this.scan.set(scan);
         }),
       ]);
       if (repositoryId !== this.selectedRepositoryId()) return;

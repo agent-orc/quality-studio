@@ -448,6 +448,24 @@ describe('QualityApi', () => {
     expect(api.scan().staleCount).toBe(0);
   });
 
+  it('keeps the newer scan when an earlier refresh fails on risk and its scan arrives late', async () => {
+    const first = api.loadTree();
+    const delayedScan = http.expectOne('/api/repos/default/scan');
+    http.expectOne('/api/repos/default/tree/v2?limit=500&view=files').flush({ schemaVersion: 2, nextCursor: null, nodes: [] });
+    http.expectOne('/api/repos/default/inputs').flush({ kinds: {} });
+    http.expectOne('/api/repos/default/guidelines').flush({ guidelines: [], catalogue: [], traces: [] });
+    http.expectOne('/api/repos/default/risk?days=90').flush(null, { status: 500, statusText: 'Unavailable' });
+    http.expectOne('/api/repos/default/findings/suppressions').flush({ schemaVersion: 1, revision: 0, rules: [] });
+    await first;
+
+    await connect(api, http, 3);
+    expect(api.scan().staleCount).toBe(3);
+    delayedScan.flush({ ...api.scan(), staleCount: 17 });
+    await Promise.resolve();
+
+    expect(api.scan().staleCount).toBe(3);
+  });
+
   it('keeps the newly opened file when a failed review finishes refreshing the tree', fakeAsync(() => {
     api.reviewRuns.set([{ id: 'run-1', state: 'running' } as ReviewRun]);
     void api.loadFile('A.cs');
@@ -727,11 +745,11 @@ describe('QualityApi', () => {
 });
 
 /** Brings the service to a live connection so file-level behaviour can be asserted on its own. */
-async function connect(api: QualityApi, http: HttpTestingController): Promise<void> {
+async function connect(api: QualityApi, http: HttpTestingController, staleCount = 0): Promise<void> {
   const loading = api.loadTree();
   http.expectOne('/api/repos/default/tree/v2?limit=500&view=files').flush({ schemaVersion: 2, parentId: null,
     path: '.', offset: 0, limit: 500, nextCursor: null, nodes: [] satisfies TreeNode[] });
-  http.expectOne('/api/repos/default/scan').flush({ files: [], freshCount: 0, staleCount: 0, policyDriftCount: 0, missingCount: 0 });
+  http.expectOne('/api/repos/default/scan').flush({ ...api.scan(), staleCount });
   http.expectOne('/api/repos/default/inputs').flush({ kinds: {} });
   http.expectOne('/api/repos/default/guidelines').flush({ guidelines: [], catalogue: [], traces: [] });
   http.expectOne('/api/repos/default/risk?days=90').flush({ days: 90, currentCommit: null, rows: [], matrix: [] });
