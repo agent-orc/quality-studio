@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using AgentOrchestrator.CodeQuality;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
@@ -57,6 +58,30 @@ public sealed class RepositorySnapshotCacheTests : IAsyncLifetime
         var headChangedStore = Store(new RepositoryHierarchyCache(), new ProjectDashboardService());
         Assert.False(await headChangedStore.TryRestoreAsync(
             registration, null, TestContext.Current.CancellationToken));
+    }
+
+    [Theory]
+    [InlineData("sensorAvailability")]
+    [InlineData("dashboard")]
+    public async Task Incomplete_snapshot_does_not_seed_partial_caches_on_restart(string missingSection)
+    {
+        var token = TestContext.Current.CancellationToken;
+        var hierarchy = new RepositoryHierarchyCache();
+        var dashboards = new ProjectDashboardService();
+        var snapshot = hierarchy.Get(root);
+        await Store(hierarchy, dashboards).SaveAsync(
+            Registration(), snapshot, dashboards.Get(root, snapshot), new Dictionary<string, SensorAvailability>(), token);
+        var path = Path.Combine(hostRoot, ".quality-studio", "cache", "repositories", "default.json");
+        var persisted = JsonNode.Parse(await File.ReadAllTextAsync(path, token))!.AsObject();
+        Assert.True(persisted.Remove(missingSection));
+        await File.WriteAllTextAsync(path, persisted.ToJsonString(), token);
+
+        var restoredHierarchy = new RepositoryHierarchyCache();
+        var restoredDashboards = new ProjectDashboardService();
+        Assert.False(await Store(restoredHierarchy, restoredDashboards).TryRestoreAsync(Registration(), null, token));
+        var rebuilt = restoredHierarchy.GetMeasured(root);
+        Assert.False(rebuilt.CacheHit);
+        Assert.False(restoredDashboards.GetMeasured(root, rebuilt.Snapshot).CacheHit);
     }
 
     [Fact]

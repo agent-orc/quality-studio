@@ -132,6 +132,30 @@ public sealed class SensorResultCacheTests
     }
 
     [Fact]
+    public async Task Dirty_file_with_a_literal_backslash_invalidates_the_sensor_cache_on_unix()
+    {
+        if (OperatingSystem.IsWindows()) Assert.Skip("Windows reserves backslashes as directory separators.");
+        var token = TestContext.Current.CancellationToken;
+        var root = await CommittedRepositoryAsync(token);
+        try
+        {
+            var path = Path.Combine(root, @"src\sample.py");
+            var sensor = new CountingSensor("counting-check", deterministic: true);
+            File.WriteAllText(path, "print(1)");
+            var first = await SensorResultCache.OpenAsync(root, cancellationToken: token);
+            await first.GetOrRunAsync(sensor, Request(root), token);
+            File.WriteAllText(path, "print(2)");
+            var second = await SensorResultCache.OpenAsync(root, cancellationToken: token);
+            await second.GetOrRunAsync(sensor, Request(root), token);
+            Assert.Equal(2, sensor.Runs);
+        }
+        finally
+        {
+            Cleanup(root);
+        }
+    }
+
+    [Fact]
     public async Task Refresh_runs_the_sensor_and_replaces_the_entry()
     {
         var cancellationToken = TestContext.Current.CancellationToken;

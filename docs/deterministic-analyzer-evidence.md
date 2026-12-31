@@ -35,7 +35,7 @@ The SARIF, Roslyn and ESLint importers require at least one run with tool identi
 
 Invocation records are optional. When present, they must declare Boolean `executionSuccessful`; failure or error-level execution/configuration notifications makes the sensor unavailable. Nonzero exit codes alone are not rejected because their meaning depends on the producer. External results or invocation references are unsupported: provide an inline report; the importer does not fetch them. A failed run makes the whole report unavailable rather than returning partial findings.
 
-These distinctions follow [SARIF 2.1.0 sections 3.14.23 and 3.20.14](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html). Sensor version 1.1.0 applies this evidence contract to all three importers.
+These distinctions follow [SARIF 2.1.0 sections 3.14.23 and 3.20.14](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html). Sensor version 1.1.1 applies this evidence contract to all three importers. Within one service process, scans sharing a report directory take turns generating and reading reports so that each scan reads its own output.
 
 ### Roslyn analyzers from `dotnet build`
 

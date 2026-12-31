@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
@@ -9,7 +10,7 @@ namespace AgentOrchestrator.CodeQuality;
 /// <summary>Runs an optional repository-owned command and ingests its SARIF 2.1.0 report.</summary>
 public sealed class SarifSensor : IDeterministicEvidenceSensor
 {
-    public const string SensorVersion = "1.1.0";
+    public const string SensorVersion = "1.1.1";
     private readonly ISensorCommandRunner commandRunner;
     private readonly AnalyzerProfileCatalog profiles;
     private readonly string id;
@@ -81,6 +82,10 @@ public sealed class SarifSensor : IDeterministicEvidenceSensor
         }
 
         var reportDirectory = reportDirectoryMode ? reportPath : Path.GetDirectoryName(reportPath)!;
+        // A directory scan consumes every SARIF file there. Keep cleanup, generation and reading
+        // together even across sensor instances and single-file scans in the same directory.
+        using var lease = await ReportLease.AcquireAsync(reportDirectory, cancellationToken).ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
         SensorCommandResult? commandOutput = null;
         if (!string.IsNullOrWhiteSpace(invocation.Command))
         {
@@ -167,6 +172,30 @@ public sealed class SarifSensor : IDeterministicEvidenceSensor
                 InvalidOperationException)
         {
             return Unavailable(request, $"SARIF report is unavailable: {exception.Message}");
+        }
+    }
+
+    private sealed class ReportLease(string directory) : IDisposable
+    {
+        private static readonly ConcurrentDictionary<string, ReportLease> Active = new(StringComparer.OrdinalIgnoreCase);
+        private readonly TaskCompletionSource released = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public static async Task<ReportLease> AcquireAsync(string directory, CancellationToken cancellationToken)
+        {
+            var key = Path.TrimEndingDirectorySeparator(directory);
+            var lease = new ReportLease(key);
+            while (true)
+            {
+                var current = Active.GetOrAdd(key, lease);
+                if (current == lease) return lease;
+                await current.released.Task.WaitAsync(cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        public void Dispose()
+        {
+            Active.TryRemove(new KeyValuePair<string, ReportLease>(directory, this));
+            released.TrySetResult();
         }
     }
 

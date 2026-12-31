@@ -88,6 +88,28 @@ public sealed class RepositoryHierarchyBuilderTests : IDisposable
     }
 
     [Fact]
+    public void Empty_repository_has_a_root_and_no_files()
+    {
+        Directory.CreateDirectory(root);
+        var project = Assert.Single(RepositoryHierarchyBuilder.Build(root));
+        Assert.Empty(Files(Assert.Single(project.Children)));
+    }
+
+    [Fact]
+    public void Large_file_counts_lines_across_read_buffers()
+    {
+        Directory.CreateDirectory(root);
+        var path = Path.Combine(root, "large.txt");
+        var block = new string('a', 16 * 1024 - 1) + "\n";
+        File.WriteAllText(path, string.Concat(Enumerable.Repeat(block, 1024)) + "last");
+
+        var project = Assert.Single(RepositoryHierarchyBuilder.Build(root));
+        var file = Assert.Single(Files(Assert.Single(project.Children)));
+        Assert.Equal(new FileInfo(path).Length, file.SizeBytes);
+        Assert.Equal(1025, file.LineCount);
+    }
+
+    [Fact]
     public void GenericFallbackHonoursGitignoreAndBuildOutputs()
     {
         Directory.CreateDirectory(Path.Combine(root, "src", "tools"));

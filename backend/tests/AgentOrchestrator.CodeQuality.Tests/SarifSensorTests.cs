@@ -150,6 +150,43 @@ public sealed partial class SarifSensorTests
         }
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Concurrent_scans_read_their_own_report_when_the_output_path_is_shared(bool cancelFirst)
+    {
+        var root = CreateRepository("src/Sample.cs");
+        try
+        {
+            var token = TestContext.Current.CancellationToken;
+            var request = new SensorScanRequest(root, Configuration: new Dictionary<string, string>
+            {
+                ["profile"] = "fixture",
+                ["reportPath"] = "fixture.sarif",
+            });
+            var profiles = new AnalyzerProfileCatalog([new AnalyzerProfile("fixture", "sarif", "scan {reportPath}")]);
+            var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            using var firstRun = CancellationTokenSource.CreateLinkedTokenSource(token);
+            var first = new SarifSensor(new ReportRunner("first", release.Task), profiles).RunAsync(request, firstRun.Token);
+            var second = new SarifSensor(new ReportRunner("second", Task.CompletedTask), profiles).RunAsync(request, token);
+            if (cancelFirst)
+            {
+                await firstRun.CancelAsync();
+                await Assert.ThrowsAnyAsync<OperationCanceledException>(() => first);
+            }
+            else
+            {
+                release.SetResult();
+                Assert.Equal("first", Assert.Single((await first).Findings).RuleId);
+            }
+            Assert.Equal("second", Assert.Single((await second).Findings).RuleId);
+        }
+        finally
+        {
+            TemporaryDirectory.Delete(root);
+        }
+    }
+
     [Fact]
     public void TypeScriptOutput_MapsOneDiagnosticWithRuleAndSource()
     {
@@ -219,6 +256,19 @@ public sealed partial class SarifSensorTests
             File.WriteAllText(absolute, string.Empty);
         }
         return root;
+    }
+
+    private sealed class ReportRunner(string rule, Task completion) : ISensorCommandRunner
+    {
+        public async Task<SensorCommandResult> RunAsync(
+            string executable, IReadOnlyList<string> arguments, string workingDirectory,
+            CancellationToken cancellationToken = default)
+        {
+            File.WriteAllText(Assert.Single(arguments), SarifDocument(
+                $$"""{"results":[{"ruleId":"{{rule}}","message":{"text":"A finding"} }]}"""));
+            await completion.WaitAsync(cancellationToken);
+            return new SensorCommandResult(0, "", "");
+        }
     }
 
     private sealed class MissingCommandRunner : ISensorCommandRunner

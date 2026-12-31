@@ -55,6 +55,9 @@ public sealed class RepositorySnapshotStore
                 stream, jsonOptions, cancellationToken);
             if (persisted is null ||
                 persisted.SchemaVersion != SchemaVersion ||
+                persisted.Dashboard is null ||
+                persisted.SensorAvailability is null ||
+                persisted.SensorAvailability.Values.Any(availability => availability is null) ||
                 !StringComparer.OrdinalIgnoreCase.Equals(persisted.RepositoryId, registration.Id) ||
                 !StringComparer.Ordinal.Equals(
                     persisted.RegistrationFingerprint,

@@ -9,6 +9,30 @@ public sealed class RepositoryHierarchyToolBoundTests : IDisposable
     private readonly string root = Path.Combine(Path.GetTempPath(), $"quality-studio-{Guid.NewGuid():N}");
 
     [Fact]
+    public void Scan_preserves_a_literal_backslash_in_a_unix_filename_and_detects_edits()
+    {
+        if (OperatingSystem.IsWindows()) Assert.Skip("Windows reserves backslashes as directory separators.");
+        Directory.CreateDirectory(root);
+        const string name = @"café\sample.py";
+        File.WriteAllText(Path.Combine(root, name), "print(1)");
+        Assert.Equal(name, OnlyFile(RepositoryHierarchyBuilder.Build(root)).Path);
+
+        GitTestRepository.Initialize(root);
+        var cache = new RepositoryHierarchyCache(TimeSpan.Zero);
+        var first = cache.Get(root);
+        Assert.Equal(name, OnlyFile(first.Roots).Path);
+
+        File.WriteAllText(Path.Combine(root, name), "print(2)");
+        Assert.NotEqual(first.ETag, cache.Get(root).ETag);
+
+        static HierarchyNode OnlyFile(IReadOnlyList<HierarchyNode> roots)
+        {
+            var module = Assert.Single(Assert.Single(roots).Children);
+            return Assert.Single(Assert.Single(module.Children).Children);
+        }
+    }
+
+    [Fact]
     public void GitStateTtlThrottlesGitAndAWorkingTreeWithoutGitIsAnExplicitError()
     {
         Directory.CreateDirectory(root);

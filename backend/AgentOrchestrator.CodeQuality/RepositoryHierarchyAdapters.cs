@@ -314,7 +314,6 @@ public static partial class RepositoryHierarchyBuilder
             process.WaitForExit();
             return process.ExitCode == 0
                 ? output.Split('\0', StringSplitOptions.RemoveEmptyEntries)
-                    .Select(path => path.Replace('\\', '/')).ToArray()
                 : null;
         }
         catch (Exception exception) when (exception is InvalidOperationException or System.ComponentModel.Win32Exception)

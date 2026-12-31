@@ -173,7 +173,7 @@ public static partial class RepositoryHierarchyBuilder
     }
 
     private static string Relative(string root, string path) =>
-        Path.GetRelativePath(root, path).Replace('\\', '/');
+        Path.GetRelativePath(root, path).Replace(Path.DirectorySeparatorChar, '/');
 
     private static bool IsContained(string root, string path)
     {

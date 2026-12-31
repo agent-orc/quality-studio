@@ -19,10 +19,10 @@ internal static class GitStatusPaths
         {
             var record = records[index];
             if (record.Length < 4) continue;
-            yield return record[3..].Replace('\\', '/');
+            yield return record[3..];
             if (record[0] is 'R' or 'C' || record[1] is 'R' or 'C')
             {
-                if (++index < records.Length) yield return records[index].Replace('\\', '/');
+                if (++index < records.Length) yield return records[index];
             }
         }
     }
