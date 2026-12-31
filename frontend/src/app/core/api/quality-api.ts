@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
-import { Injectable, DestroyRef, computed, effect, inject, signal } from '@angular/core';
+import { Injectable, DestroyRef, computed, effect, inject, linkedSignal, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { ApiContext } from './api-context';
@@ -84,7 +84,10 @@ export class QualityApi {
     ...flattenTree(this.treeSearchResults(), NO_EXPANSION, true),
     ...this.allNodes(),
   ].map(node => [node.path, node])));
-  readonly scan = signal<ScanReport>({ files: [], freshCount: 0, staleCount: 0, policyDriftCount: 0, missingCount: 0, invalidCount: 0 });
+  readonly scan = linkedSignal({
+    source: this.context.selectedRepositoryId,
+    computation: (): ScanReport => ({ files: [], freshCount: 0, staleCount: 0, policyDriftCount: 0, missingCount: 0, invalidCount: 0 }),
+  });
   readonly security = signal<SecurityScanResponse | null>(null);
   readonly attackCoverage = signal<AttackCoverageMatrix | null>(null);
   readonly attackCoverageLoading = signal(false);
@@ -131,6 +134,7 @@ export class QualityApi {
   private readonly treeSnapshots = new Map<string, [TreeNode[], string | null]>();
   private readonly projectSnapshots = new Map<string, [ProjectDashboard, string | null]>();
   private repositorySelectionSequence = 0;
+  private scanSequence = 0;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private reconnectRequest: Promise<void> | null = null;
   private destroyed = false;
@@ -482,11 +486,13 @@ export class QualityApi {
 
   /** A settled run rewrites review metadata, so the hierarchy, dashboard, and open file re-read. */
   private async refreshAfterRun(): Promise<void> {
-    const openPath = this.file()?.path;
-    await this.loadTree();
+    const repositoryId = this.selectedRepositoryId();
+    const openFile = this.file();
+    await this.loadTree(repositoryId);
+    if (repositoryId !== this.selectedRepositoryId()) return;
     void this.loadProjectDashboard();
     void this.loadAnalyzerCounts();
-    if (openPath) await this.loadFile(openPath);
+    if (openFile && openFile === this.file() && !this.loading()) await this.loadFile(openFile.path);
   }
 
   /**
@@ -503,16 +509,19 @@ export class QualityApi {
 
   private async loadRepositoryDetails(repositoryId: string): Promise<void> {
     const base = this.context.repositoryApiBase(repositoryId);
+    const scanSequence = repositoryId === this.selectedRepositoryId() ? ++this.scanSequence : null;
     try {
-      const [scan, inputs, guidelines, risk, suppressions] = await Promise.all([
-        firstValueFrom(this.http.get<ScanReport>(`${base}/scan`)),
+      const [inputs, guidelines, risk, suppressions] = await Promise.all([
         firstValueFrom(this.http.get<{ kinds: Record<ReviewKind, ResolvedInputs> }>(`${base}/inputs`)),
         firstValueFrom(this.http.get<{ guidelines: Guideline[]; catalogue: GuidelineCatalogueEntry[]; traces: GuidelineTrace[] }>(`${base}/guidelines`)),
         firstValueFrom(this.http.get<RiskReport>(`${base}/risk?days=90`)),
         firstValueFrom(this.http.get<FindingSuppressionsResponse>(`${base}/findings/suppressions`)),
+        // The scan grid can update even if a sibling request rejects the group.
+        firstValueFrom(this.http.get<ScanReport>(`${base}/scan`)).then(scan => {
+          if (scanSequence === this.scanSequence && repositoryId === this.selectedRepositoryId()) this.scan.set(scan);
+        }),
       ]);
       if (repositoryId !== this.selectedRepositoryId()) return;
-      this.scan.set(scan);
       this.inputs.set(inputs.kinds);
       this.guidelines.set(guidelines.guidelines);
       this.guidelineCatalogue.set(guidelines.catalogue);
